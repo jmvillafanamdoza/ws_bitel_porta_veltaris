@@ -179,6 +179,26 @@
   pintarWhatsApp();
   setInterval(pintarWhatsApp, 60000);
 
+  /* Paso 2 de "Pásate a Bitel": dentro del horario de llamadas, "te atiende al momento";
+     fuera de él, cuándo lo llamamos (hoy o mañana desde la hora de inicio). */
+  function pintarAtencion() {
+    var H = K.horarioLlamadas || { desde: 9, hasta: 18 };
+    var hora = horaLima();
+    var desde = H.desde < 12 ? H.desde + ' a. m.' : (H.desde === 12 ? '12 m.' : (H.desde - 12) + ' p. m.');
+    var txt = hora >= H.desde && hora < H.hasta
+      ? 'Como te sea más cómodo. Un asesor te atiende al momento.'
+      : 'Déjanos tu número y te llamamos ' + (hora < H.desde ? 'hoy' : 'mañana') + ' desde las ' + desde;
+    $$('[data-atencion]').forEach(function (el) { el.textContent = txt; });
+  }
+  pintarAtencion();
+  setInterval(pintarAtencion, 60000);
+
+  // Vigencia de la promoción (config.vigencia): vacía = oculta.
+  $$('[data-promo-vig]').forEach(function (el) {
+    el.textContent = C.vigencia ? C.vigencia + '.' : '';
+    el.hidden = !C.vigencia;
+  });
+
   // Zona de la página donde está un elemento (para saber desde dónde se hizo clic).
   var ZONAS = [
     ['.site-header', 'header'], ['.promo-strip', 'barra-promo'], ['.offer', 'banner'], ['.hero-form', 'formulario-hero'],
@@ -246,6 +266,11 @@
   }
   // Precio vigente (promo si existe) y texto de meses, para banners y modal.
   function precioPlan(p) { return p.promo ? p.promo.precio : p.precio; }
+  // Ahorro total de la promo: (precio regular - promo) x meses, sin ".00".
+  function ahorroTotal(p) {
+    var t = p.promo ? (parseFloat(p.precio) - parseFloat(p.promo.precio)) * p.promo.meses : 0;
+    return t.toFixed(2).replace(/\.00$/, '');
+  }
   function pintarResaltado(el, texto) {
     // *tramo* va en amarillo; se arma con nodos de texto (sin innerHTML).
     el.textContent = '';
@@ -296,11 +321,13 @@
       ? '<p class="pc-off">' + (ahorro > 0 ? ahorro + '% de descuento' : 'Promoción') + ' x ' + esc(p.promo.meses) + ' meses</p>' +
         '<p class="pc-before">Precio regular <s>S/ ' + esc(p.precio) + '</s></p>' +
         '<p class="pc-price">' + precioPartido(p.promo.precio) + '</p>' +
-        '<p class="pc-per">al mes</p>'
+        '<p class="pc-per">al mes x ' + esc(p.promo.meses) + ' meses, luego S/ ' + esc(p.precio) + '</p>' +
+        '<p class="pc-save">Ahorras S/ ' + ahorroTotal(p) + '</p>'
       : '<p class="pc-off pc-off--plain">Precio fijo</p>' +
         '<p class="pc-before">&nbsp;</p>' +
         '<p class="pc-price">' + precioPartido(p.precio) + '</p>' +
-        '<p class="pc-per">al mes</p>';
+        '<p class="pc-per">al mes</p>' +
+        '<p class="pc-save pc-save--vacio" aria-hidden="true">&nbsp;</p>';
     var feats = [
       '<li>' + icon('infinity') + '<span>' + (p.sms ? '<b>Internet y llamadas</b> ilimitadas, ' + esc(p.sms) : '<b>Internet, llamadas y SMS</b> ilimitados') + '</span></li>'
     ];
@@ -548,15 +575,15 @@
     set('[data-offer-nombre]', p.nombre);
     set('[data-offer-gb]', p.gb.replace(/[\[\]]/g, ''));
     set('[data-offer-precio]', precioPlan(p));
-    set('[data-offer-per]', p.promo ? 'al mes x ' + p.promo.meses + ' meses' : 'al mes');
+    set('[data-offer-per]', p.promo ? 'al mes x ' + p.promo.meses + ' meses, luego S/ ' + p.precio : 'al mes');
     // Ahorro total de la promo: (precio regular - promo) x meses.
     var ahorroEl = $('[data-offer-save]', box);
     if (ahorroEl) {
-      var total = p.promo ? (parseFloat(p.precio) - parseFloat(p.promo.precio)) * p.promo.meses : 0;
+      var total = parseFloat(ahorroTotal(p));
       ahorroEl.hidden = !(total > 0);
       if (total > 0) {
         // En celular solo "Ahorras S/ 420"; desde tablet se agrega "en 12 meses".
-        ahorroEl.textContent = 'Ahorras S/ ' + total.toFixed(2).replace(/\.00$/, '');
+        ahorroEl.textContent = 'Ahorras S/ ' + ahorroTotal(p);
         var largo = doc.createElement('span'); largo.className = 'save-long'; largo.textContent = ' en ' + p.promo.meses + ' meses';
         ahorroEl.appendChild(largo);
       }

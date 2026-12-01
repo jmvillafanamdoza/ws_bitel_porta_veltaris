@@ -37,9 +37,9 @@
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/img/hero-persona.webp" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/tokens.css?v=20261025c">
-  <link rel="stylesheet" href="assets/css/bitel.css?v=20261123a">
-  <script src="assets/js/config.js?v=20261125b" defer></script>
-  <script src="assets/js/main.js?v=20261125a" defer></script>
+  <link rel="stylesheet" href="assets/css/bitel.css?v=20261201a">
+  <script src="assets/js/config.js?v=20261201a" defer></script>
+  <script src="assets/js/main.js?v=20261201a" defer></script>
 </head>
 <body data-version="bitel" class="has-sheet">
   <!-- Google Tag Manager (noscript) -->
@@ -83,7 +83,7 @@
         <div class="offer" data-offer data-plan="ilimitado-55">
           <div class="offer-copy">
             <p class="offer-tag" data-offer-tag>50% de descuento x 6 meses</p>
-            <h1 data-headline>Cámbiate a <span translate="no">Bitel</span> <span class="hl">con tu mismo número</span></h1>
+            <h1 data-headline>Paga <span class="hl">la mitad</span> y quédate con tu mismo número</h1>
             <p class="offer-plan"><span data-offer-nombre>Ilimitado 55.90</span> · <b data-offer-gb>185 GB</b> en alta velocidad</p>
           </div>
           <div class="offer-mid">
@@ -97,12 +97,13 @@
           </div>
           <ul class="offer-perks">
             <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-infinity"></use></svg>Internet y llamadas ilimitadas</li>
-            <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-sim-card"></use></svg>Conservas tu número, sin costo</li>
+            <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-sim-card"></use></svg>Tu WhatsApp, Yape y bancos siguen igual</li>
           </ul>
           <div class="offer-ctas">
             <button class="btn btn--accent btn--lg" type="button" data-elegir-plan="ilimitado-55" data-ubicacion="banner" data-offer-cta>Lo quiero</button>
             <a class="btn btn--wa btn--lg" href="https://wa.me/51939730707?text=%28AS1%29%20Hola%2C%20quiero%20portarme%20a%20Bitel%20con%20mi%20mismo%20n%C3%BAmero." data-wa data-ubicacion="hero" data-offer-wa><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-whatsapp-logo-fill"></use></svg>WhatsApp</a>
           </div>
+          <p class="offer-vig" data-promo-vig hidden></p>
         </div>
 
         <aside class="hero-form" id="formulario" aria-labelledby="hf-title">
@@ -152,7 +153,7 @@
       <div class="wrap">
         <ul>
           <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-seal-percent"></use></svg>Portabilidad sin costo</li>
-          <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-sim-card"></use></svg>Conservas tu número</li>
+          <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-sim-card"></use></svg>Mismo número, mismo WhatsApp</li>
           <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-shield-check"></use></svg>Sin penalidad</li>
           <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-timer"></use></svg>Lista en 24 a 72 horas</li>
         </ul>
@@ -163,7 +164,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2 class="section-title" id="t-planes">Descubre tu <span class="hl-text">plan ideal</span></h2>
-          <p class="section-lead">Todos incluyen internet y llamadas ilimitadas.</p>
+          <p class="section-lead">¿Tu plan no te alcanza o pagas de más? Todos incluyen internet y llamadas ilimitadas.</p>
         </div>
         <div class="plans-carousel" data-carousel>
           <button class="car-btn car-prev" type="button" data-car-prev aria-label="Ver planes anteriores"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-caret-left"></use></svg></button>
@@ -171,6 +172,8 @@
           <button class="car-btn car-next" type="button" data-car-next aria-label="Ver más planes"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-caret-right"></use></svg></button>
           <div class="car-dots" data-car-dots></div>
         </div>
+        <p class="plans-vig" data-promo-vig hidden></p>
+        <p class="plans-cob">¿Dudas con la señal? <a href="https://bitel.com.pe/cobertura" target="_blank" rel="noopener" data-ubicacion="planes">Revisa la cobertura de <span translate="no">Bitel</span> en tu zona</a></p>
         <p class="legal-note plans-note">Precios en soles, incluyen IGV. Promociones sujetas a la oferta vigente de <span translate="no">Bitel</span>. <button class="link-btn" type="button" data-open-legal="terminos">Consulta términos y restricciones</button></p>
       </div>
     </section>
@@ -181,7 +184,7 @@
           <h2 class="section-title" id="t-porta">Pásate a <span translate="no">Bitel</span> <span class="hl-text">en 3 pasos</span></h2>
           <ol class="steps">
             <li><span class="step-n">1</span><div><p class="step-t">Elige tu plan</p><p class="step-d">Todos con internet y llamadas ilimitadas.</p></div></li>
-            <li><span class="step-n">2</span><div><p class="step-t">Déjanos tu número, llámanos o escríbenos</p><p class="step-d">Como te sea más cómodo. Un asesor te atiende al momento.</p></div></li>
+            <li><span class="step-n">2</span><div><p class="step-t">Déjanos tu número, llámanos o escríbenos</p><p class="step-d" data-atencion>Como te sea más cómodo. Un asesor te atiende al momento.</p></div></li>
             <li><span class="step-n">3</span><div><p class="step-t">Te ayudamos con la portabilidad</p><p class="step-d">Conservas tu número y tu línea queda lista en 24 a 72 horas hábiles.</p></div></li>
           </ol>
           <div class="reqs">
@@ -211,7 +214,7 @@
           </details>
           <details>
             <summary><span>¿Pierdo mi número al cambiarme a <span translate="no">Bitel</span>?</span></summary>
-            <p>No. Mantienes el mismo número; solo cambia el operador que te da el servicio.</p>
+            <p>No. Mantienes el mismo número; solo cambia el operador que te da el servicio. Tu WhatsApp, Yape, Plin y las apps de tu banco siguen funcionando con tu número de siempre.</p>
           </details>
           <details>
             <summary><span>¿Cuánto demora?</span></summary>

@@ -55,6 +55,11 @@ window.LANDING_CONFIG = {
     horarioWhatsApp: { desde: 9, hasta: 18 }
   },
 
+  /* ---------- Vigencia de las promociones ----------
+     Se muestra junto al precio del hero y bajo los planes. Actualízala cada mes
+     según las bases de bitel.com.pe; déjala vacía ('') para ocultarla. */
+  vigencia: 'Promoción válida hasta el 31 de diciembre de 2026',
+
   /* ---------- Precio "desde" (barra promo de escritorio) ---------- */
   desde: '39.90',
 
@@ -102,12 +107,14 @@ window.LANDING_CONFIG = {
      ?titulo=<texto> reemplaza el titular (máx. 80 caracteres).
      Entre *asteriscos* va el tramo resaltado en amarillo. */
   titulares: {
-    porDefecto: 'Cámbiate a Bitel *con tu mismo número*',
+    porDefecto: 'Paga *la mitad* y quédate con tu mismo número',
     porPlan: {
       'ilimitado-39': 'Todo ilimitado a *S/ 39.90* con tu mismo número',
-      'ilimitado-55': '125 GB a *mitad de precio*',
+      'ilimitado-55': '185 GB a *mitad de precio*',
       'ilimitado-69': '220 GB a *mitad de precio*',
-      'ilimitado-79': 'Plan Ilimitado 79.90 a *mitad de precio*'
+      'ilimitado-79': 'Internet ilimitado a *mitad de precio*',
+      'ilimitado-99': 'Datos 5G ilimitados a *mitad de precio*',
+      'ilimitado-105': 'Datos 5G ilimitados a *mitad de precio*'
     }
   },
 
@@ -122,16 +129,17 @@ window.LANDING_CONFIG = {
      gbDetalle: línea bajo lo grande. datosExtra: segunda línea (opcional).
      sms: '500 SMS' si no son ilimitados (si se omite: "Internet, llamadas y SMS ilimitados").
      promo: precio promocional y meses; null si no hay promoción.
-     etiqueta: 'Recomendado' o 'Más vendido' marca la tarjeta destacada; 'Mejor valor', banderita magenta; otro texto va en la etiqueta amarilla.
+     etiqueta: 'Recomendado' o 'Más vendido' marca la tarjeta destacada; 'Mejor valor', banderita magenta.
+     bono: motivo corto que va en la etiqueta amarilla junto al nombre; otro texto va en la etiqueta amarilla.
      beneficios: [{ icono, nombre, detalle }] con íconos de assets/icons.svg.
      apps: redes ilimitadas (whatsapp, facebook, instagram, spotify, tiktok, youtube). */
   planes: [
     { clave: 'ilimitado-69', nombre: 'Ilimitado 69.90', gb: '220 GB', gbDetalle: 'en alta velocidad', sms: '500 SMS',
-      precio: '69.90', promo: { precio: '34.90', meses: 12 }, etiqueta: 'Recomendado', cincoG: false,
+      precio: '69.90', promo: { precio: '34.90', meses: 12 }, etiqueta: 'Recomendado', bono: 'Mitad de precio todo 1 año', cincoG: false,
       beneficios: [ { icono: 'television-simple', nombre: 'TV360', detalle: 'x 6 meses' }, { icono: 'gift', nombre: 'Spotify', detalle: '15 GB x 6 meses' } ],
       apps: ['facebook', 'instagram', 'spotify'] },
     { clave: 'ilimitado-79', nombre: 'Ilimitado 79.90', gb: 'Ilimitados', gbDetalle: 'Datos 4G + 5G x 12 meses', datosExtra: 'Luego 250 GB desde el mes 13',
-      precio: '79.90', promo: { precio: '39.90', meses: 12 }, etiqueta: 'Mejor valor', cincoG: true,
+      precio: '79.90', promo: { precio: '39.90', meses: 12 }, etiqueta: 'Mejor valor', bono: 'No te quedas sin datos', cincoG: true,
       beneficios: [ { icono: 'television-simple', nombre: 'TV360', detalle: 'x 6 meses' }, { icono: 'gift', nombre: 'Spotify', detalle: '20 GB x 6 meses' } ],
       apps: ['facebook', 'instagram', 'spotify'] },
     { clave: 'ilimitado-55', nombre: 'Ilimitado 55.90', gb: '185 GB', gbDetalle: 'por portabilidad (regular 125 GB)', datosExtra: 'Datos 5G ilimitados x 12 meses', sms: '500 SMS',

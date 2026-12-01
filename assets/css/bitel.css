@@ -146,7 +146,7 @@ a.call-head:not(.is-static):active { transform: scale(0.98); }
 .offer-now .cur { font-size: 1.375rem; }
 .offer-per { margin-top: 4px; font-size: var(--fs-sm); font-weight: 600; color: var(--c-accent); }
 /* Ahorro total en soles: el dato concreto que más empuja la decisión */
-.offer-save { display: inline-block; margin-top: 10px; padding: 4px 10px; white-space: nowrap; letter-spacing: -0.01em; border: 1px solid var(--c-accent); border-radius: var(--r-pill); color: var(--c-accent); font-size: var(--fs-xs); font-weight: 800; }
+.offer-save { display: inline-block; margin-top: 10px; padding: 5px 12px; white-space: nowrap; letter-spacing: -0.01em; border-radius: var(--r-pill); background: var(--c-accent); color: var(--c-primary-900); font-size: var(--fs-sm); font-weight: 800; }
 .offer-save[hidden] { display: none; }
 .offer-save .save-long { display: none; }
 @media (min-width: 600px) { .offer-save .save-long { display: inline; } }
@@ -247,7 +247,15 @@ a.call-head:not(.is-static):active { transform: scale(0.98); }
 .section-title { font-size: var(--fs-2xl); font-weight: 800; }
 .section-lead { margin-top: var(--sp-2); color: var(--c-ink-2); }
 .legal-note { font-size: var(--fs-xs); color: var(--c-muted); }
-.plans-note { margin-top: var(--sp-5); text-align: center; }
+.plans-note { margin-top: var(--sp-2); text-align: center; }
+.plans-vig { margin-top: var(--sp-5); text-align: center; font-size: var(--fs-sm); font-weight: 700; color: var(--c-price); }
+.plans-vig[hidden] { display: none; }
+.plans-cob { margin-top: var(--sp-2); text-align: center; font-size: var(--fs-sm); }
+.plans-cob a { font-weight: 700; color: var(--c-primary); text-decoration: underline; text-underline-offset: 2px; }
+.offer-vig { margin-top: 8px; font-size: var(--fs-xs); font-weight: 600; color: rgba(255, 255, 255, 0.85); }
+.offer-vig[hidden] { display: none; }
+.pc-save { display: inline-block; margin-top: 6px; padding: 2px 10px; border-radius: var(--r-pill); background: var(--c-accent); color: var(--c-primary-900); font-size: var(--fs-xs); font-weight: 800; }
+.pc-save--vacio { visibility: hidden; }
 
 /* ---------- Planes: tarjeta de bitel.com.pe ordenada para convertir ---------- */
 .plans-carousel { position: relative; }
