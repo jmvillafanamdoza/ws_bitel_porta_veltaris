@@ -196,7 +196,9 @@
   // Vigencia de la promoción (config.vigencia): vacía = oculta.
   $$('[data-promo-vig]').forEach(function (el) {
     el.textContent = C.vigencia ? C.vigencia + '.' : '';
-    el.hidden = !C.vigencia;
+    // Si va dentro de una caja (bajo los planes), se oculta la caja entera.
+    var caja = el.closest('[data-promo-vig-box]');
+    if (caja) caja.hidden = !C.vigencia; else el.hidden = !C.vigencia;
   });
 
   // Zona de la página donde está un elemento (para saber desde dónde se hizo clic).
