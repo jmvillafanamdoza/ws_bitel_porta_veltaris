@@ -575,7 +575,13 @@
     set('[data-offer-nombre]', p.nombre);
     set('[data-offer-gb]', p.gb.replace(/[\[\]]/g, ''));
     set('[data-offer-precio]', precioPlan(p));
-    set('[data-offer-per]', p.promo ? 'al mes x ' + p.promo.meses + ' meses, luego S/ ' + p.precio : 'al mes');
+    set('[data-offer-per]', p.promo ? 'al mes x ' + p.promo.meses + ' meses' : 'al mes');
+    // "luego S/ X" solo desde escritorio (en celular el hero va liviano; el dato está en la tarjeta).
+    var perEl = $('[data-offer-per]', box);
+    if (perEl && p.promo) {
+      var luego = doc.createElement('span'); luego.className = 'per-luego'; luego.textContent = ', luego S/ ' + p.precio;
+      perEl.appendChild(luego);
+    }
     // Ahorro total de la promo: (precio regular - promo) x meses.
     var ahorroEl = $('[data-offer-save]', box);
     if (ahorroEl) {

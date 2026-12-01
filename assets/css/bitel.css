@@ -254,6 +254,8 @@ a.call-head:not(.is-static):active { transform: scale(0.98); }
 .plans-cob a { font-weight: 700; color: var(--c-primary); text-decoration: underline; text-underline-offset: 2px; }
 .offer-vig { margin-top: 8px; font-size: var(--fs-xs); font-weight: 600; color: rgba(255, 255, 255, 0.85); }
 .offer-vig[hidden] { display: none; }
+/* Celular: hero liviano. "luego S/ X" y la vigencia se ven en las tarjetas y bajo los planes. */
+@media (max-width: 899px) { .per-luego, .offer-vig { display: none; } }
 .pc-save { display: inline-block; margin-top: 6px; padding: 2px 10px; border-radius: var(--r-pill); background: var(--c-accent); color: var(--c-primary-900); font-size: var(--fs-xs); font-weight: 800; }
 .pc-save--vacio { visibility: hidden; }
 

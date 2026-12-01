@@ -135,11 +135,11 @@ window.LANDING_CONFIG = {
      apps: redes ilimitadas (whatsapp, facebook, instagram, spotify, tiktok, youtube). */
   planes: [
     { clave: 'ilimitado-69', nombre: 'Ilimitado 69.90', gb: '220 GB', gbDetalle: 'en alta velocidad', sms: '500 SMS',
-      precio: '69.90', promo: { precio: '34.90', meses: 12 }, etiqueta: 'Recomendado', bono: 'Mitad de precio todo 1 año', cincoG: false,
+      precio: '69.90', promo: { precio: '34.90', meses: 12 }, etiqueta: 'Recomendado', cincoG: false,
       beneficios: [ { icono: 'television-simple', nombre: 'TV360', detalle: 'x 6 meses' }, { icono: 'gift', nombre: 'Spotify', detalle: '15 GB x 6 meses' } ],
       apps: ['facebook', 'instagram', 'spotify'] },
     { clave: 'ilimitado-79', nombre: 'Ilimitado 79.90', gb: 'Ilimitados', gbDetalle: 'Datos 4G + 5G x 12 meses', datosExtra: 'Luego 250 GB desde el mes 13',
-      precio: '79.90', promo: { precio: '39.90', meses: 12 }, etiqueta: 'Mejor valor', bono: 'No te quedas sin datos', cincoG: true,
+      precio: '79.90', promo: { precio: '39.90', meses: 12 }, etiqueta: 'Mejor valor', cincoG: true,
       beneficios: [ { icono: 'television-simple', nombre: 'TV360', detalle: 'x 6 meses' }, { icono: 'gift', nombre: 'Spotify', detalle: '20 GB x 6 meses' } ],
       apps: ['facebook', 'instagram', 'spotify'] },
     { clave: 'ilimitado-55', nombre: 'Ilimitado 55.90', gb: '185 GB', gbDetalle: 'por portabilidad (regular 125 GB)', datosExtra: 'Datos 5G ilimitados x 12 meses', sms: '500 SMS',
