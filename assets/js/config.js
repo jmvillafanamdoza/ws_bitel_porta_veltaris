@@ -78,7 +78,10 @@ window.LANDING_CONFIG = {
     cta: 'Quiero participar',
     bases: 'Participa hasta el 24/12/26.',
     basesUrl: 'https://aniversario.bitel.com.pe/',
-    imagen: 'assets/img/sorteo-geely-coolray.webp',
+    celulares: 'Además sorteamos celulares 5G cada semana',
+    celularesImg: 'assets/img/sorteo-celulares.webp',
+    x10: 'con un plan desde S/ 49.90',
+    imagen: 'assets/img/sorteo-carrazo.webp',
     alt: 'Geely Coolray 0 km, el auto del sorteo de Bitel',
     umbral10: 49.90   // desde este pago mensual, 10 chances; debajo, 2
   },

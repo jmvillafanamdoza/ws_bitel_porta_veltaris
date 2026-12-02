@@ -621,9 +621,28 @@
       var h1 = $('[data-headline]', box);
       if (h1) { pintarResaltado(h1, SORTEO.titulo); h1.removeAttribute('data-largo'); }
       var foto = $('.offer-photo', box);
-      if (foto) { foto.src = SORTEO.imagen; foto.alt = SORTEO.alt; foto.width = 840; foto.height = 500; foto.classList.add('offer-photo--auto'); }
+      if (foto) {
+        // El auto va recortado sobre el amarillo (sin recuadro), con el sello x10 encima, como el banner de Bitel
+        foto.src = SORTEO.imagen; foto.alt = SORTEO.alt; foto.width = 1032; foto.height = 710; foto.classList.add('offer-photo--auto');
+        var auto = doc.createElement('div'); auto.className = 'offer-auto';
+        foto.parentNode.insertBefore(auto, foto); auto.appendChild(foto);
+        if (SORTEO.x10) {
+          var sello = doc.createElement('p'); sello.className = 'offer-x10';
+          sello.innerHTML = '<b>x10</b><span>chances</span><small></small>';
+          sello.querySelector('small').textContent = SORTEO.x10;
+          auto.appendChild(sello);
+        }
+      }
       var planEl = $('.offer-plan', box);
-      if (planEl) { planEl.textContent = SORTEO.pildora; planEl.className = 'offer-pill'; }
+      if (planEl) {
+        planEl.textContent = SORTEO.pildora; planEl.className = 'offer-pill';
+        if (SORTEO.celulares) {
+          var cel = doc.createElement('p'); cel.className = 'offer-cel';
+          var celT = doc.createElement('span'); celT.textContent = SORTEO.celulares; cel.appendChild(celT);
+          if (SORTEO.celularesImg) { var celI = doc.createElement('img'); celI.src = SORTEO.celularesImg; celI.alt = ''; celI.width = 44; celI.height = 44; cel.appendChild(celI); }
+          planEl.parentNode.insertBefore(cel, planEl.nextSibling);
+        }
+      }
       $$('[data-offer-cta]', box).forEach(function (b) { b.textContent = SORTEO.cta || 'Quiero participar'; });
       var vig = $('.offer-vig', box);
       var bases = doc.createElement('p');

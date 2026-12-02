@@ -610,14 +610,23 @@ a.call-head:not(.is-static):active { transform: scale(0.98); }
    Limpio, como el banner oficial del "carrazo": etiqueta, título, píldora azul, el auto y el CTA.
    Precio, ahorro y ventajas se ocultan aquí: están en las tarjetas de planes. */
 .offer.is-sorteo { background: radial-gradient(110% 90% at 100% 100%, #fff9a6 0%, rgba(255, 249, 166, 0) 60%), var(--c-accent); color: var(--c-primary-900); }
-.offer.is-sorteo::after { border-color: rgba(3, 85, 139, 0.1); }
+.offer.is-sorteo::after { display: none; } /* la imagen del auto ya trae su propio arco */
 .is-sorteo .offer-tag { background: var(--c-primary); color: #fff; }
 .is-sorteo h1 { color: var(--c-primary-900); text-transform: uppercase; letter-spacing: -0.01em; }
 .is-sorteo .hl { color: var(--c-primary); }
 .is-sorteo .offer-price, .is-sorteo .offer-perks, .is-sorteo .offer-vig { display: none !important; }
 .offer-pill { display: inline-block; margin-top: 10px; padding: 8px 18px; border-radius: var(--r-pill); background: var(--c-primary); color: #fff; font-size: var(--fs-lg); font-weight: 800; }
 .is-sorteo .offer-mid { display: block; }
-.offer-photo--auto { display: block; width: 100%; max-width: 440px; margin-inline: auto; aspect-ratio: 840 / 500; border: 0; border-radius: var(--r-md); object-fit: cover; }
+.offer-auto { position: relative; margin: -14px -10px -4px; }
+.offer-photo--auto { display: block; width: 100%; max-width: 460px; height: auto; margin: 0 auto; aspect-ratio: 1032 / 710; border: 0; border-radius: 0; object-fit: contain; }
+/* Sello "x10 chances", como el de Bitel: esquina del auto */
+.offer-x10 { position: absolute; right: 0; bottom: 4px; display: grid; justify-items: center; width: 96px; padding: 8px 6px 9px; border-radius: 14px; background: linear-gradient(160deg, var(--c-primary) 0%, var(--c-primary-900) 100%); color: #fff; text-align: center; line-height: 1; box-shadow: 0 6px 14px rgba(2, 54, 89, 0.25); }
+.offer-x10 b { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; }
+.offer-x10 span { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; }
+.offer-x10 small { margin-top: 4px; font-size: 0.625rem; font-weight: 600; line-height: 1.2; color: var(--c-accent); }
+/* "Además sorteamos celulares 5G cada semana": píldora blanca con los celulares */
+.offer-cel { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: fit-content; max-width: 100%; margin-top: 10px; padding: 4px 4px 4px 14px; border-radius: var(--r-pill); background: rgba(255, 255, 255, 0.85); color: var(--c-primary-900); font-size: var(--fs-sm); font-weight: 700; line-height: 1.2; }
+.offer-cel img { flex-shrink: 0; width: 40px; height: 40px; }
 .is-sorteo .btn--accent { background: var(--c-primary); color: #fff; box-shadow: 0 6px 16px rgba(3, 85, 139, 0.25); }
 .is-sorteo .btn--accent:hover { background: var(--c-primary-900); }
 .is-sorteo .btn--accent:focus-visible { box-shadow: 0 0 0 3px var(--c-accent), 0 0 0 6px var(--c-primary); }
@@ -629,14 +638,19 @@ a.call-head:not(.is-static):active { transform: scale(0.98); }
 }
 .offer-bases a { color: inherit; font-weight: 700; text-decoration: underline; }
 @media (min-width: 900px) {
-  .offer.is-sorteo { grid-template-columns: minmax(0, 1fr) 360px; }
+  .offer.is-sorteo { grid-template-columns: minmax(0, 1fr) 330px; column-gap: var(--sp-4); }
+  .is-sorteo .offer-ctas { grid-row: 4; flex-wrap: nowrap; }
+  .is-sorteo .offer-bases { grid-row: 5; }
   .is-sorteo h1 { font-size: clamp(1.75rem, 1rem + 1.4vw, 2.375rem); }
-  .is-sorteo .offer-ctas .btn { padding-inline: 24px; }
+  .is-sorteo .offer-ctas .btn { padding-inline: 20px; white-space: nowrap; }
   .is-sorteo .offer-mid { display: contents; }
-  .offer-photo--auto { grid-column: 2; grid-row: 1 / span 4; align-self: center; width: 360px; max-width: none; margin: 0; border-radius: var(--r-lg); box-shadow: 0 12px 28px rgba(2, 54, 89, 0.18); }
+  .offer-auto { grid-column: 2; grid-row: 1 / span 5; align-self: center; margin: 0 -28px 0 -24px; }
+  .offer-photo--auto { max-width: none; }
+  .offer-x10 { right: 8px; bottom: 0; }
 }
 @media (min-width: 900px) and (max-width: 1099px) {
   .offer.is-sorteo { grid-template-columns: minmax(0, 1fr); }
+  .offer-auto { grid-column: 1; grid-row: auto; margin: 0; max-width: 460px; }
 }
 
 /* Vigencia bajo los planes: azul y amarillo de la marca, con aire respecto de las tarjetas y sin sombra */
