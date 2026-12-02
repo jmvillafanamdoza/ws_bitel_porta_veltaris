@@ -73,9 +73,10 @@ window.LANDING_CONFIG = {
   sorteo: {
     hasta: '2026-12-22T23:59:59-05:00',
     etiqueta: 'Sorteo Bitel · 26 de diciembre',
-    titulo: 'Pásate a Bitel y participa por un *Geely Coolray 0 km*',
-    detalle: 'Además, 3 celulares 5G cada viernes',
-    bases: 'Participan las líneas postpago activas hasta el 24/12. Bases en bitel.com.pe.',
+    titulo: 'Gánate un *Geely Coolray 0 km*',
+    pildora: 'Pásate a Bitel y participa',
+    cta: 'Quiero participar',
+    bases: 'Participa hasta el 24/12/26.',
     basesUrl: 'https://aniversario.bitel.com.pe/',
     imagen: 'assets/img/sorteo-geely-coolray.webp',
     alt: 'Geely Coolray 0 km, el auto del sorteo de Bitel',
@@ -158,41 +159,35 @@ window.LANDING_CONFIG = {
      beneficios: [{ icono, nombre, detalle }] con íconos de assets/icons.svg.
      apps: redes ilimitadas (whatsapp, facebook, instagram, spotify, tiktok, youtube). */
   /* Revisado el 02/12/2026 en bitel.com.pe/planes/control/ilimitado y en sus bases legales.
-     Comunicación simple: una sola cifra grande (GB o "Ilimitados"), una línea que explica
-     qué pasa con los datos y "porQue": lo que este plan da frente a los otros.
+     Comunicación simple: una sola cifra grande (GB o "Ilimitados") y una línea corta (datosExtra)
+     que dice en qué se diferencia de los otros planes.
      cincoG: texto del beneficio 5G ilimitado gratis. Según las bases de "Promoción Datos 5G"
      (dic. 2026) depende de lo que el cliente paga al mes: S/ 39.90 = 6 meses;
      S/ 49.90 a 99.80 = 12 meses. Los que pagan menos de S/ 39.90 (55.90 y 69.90 con promo) no lo tienen.
      El 79.90 ya tiene datos ilimitados en 4G y 5G por 12 meses (promo "Porta Ilimitado 79.90"). */
   planes: [
-    { clave: 'ilimitado-69', nombre: 'Ilimitado 69.90', gb: '220 GB', gbDetalle: 'en alta velocidad', datosExtra: 'Al acabarlos sigues navegando, a menor velocidad', sms: '500 SMS',
+    { clave: 'ilimitado-69', nombre: 'Ilimitado 69.90', gb: '220 GB', gbDetalle: 'en alta velocidad', datosExtra: 'El equilibrio entre GB y precio', sms: '500 SMS',
       precio: '69.90', promo: { precio: '34.90', meses: 12 }, etiqueta: 'Recomendado', cincoG: '',
-      porQue: '220 GB a mitad de precio todo un año',
       beneficios: [ { icono: 'television-simple', nombre: 'TV360', detalle: 'x 6 meses' }, { icono: 'gift', nombre: 'Spotify', detalle: '15 GB x 6 meses' } ],
       apps: ['facebook', 'instagram', 'spotify'] },
-    { clave: 'ilimitado-79', nombre: 'Ilimitado 79.90', gb: 'Ilimitados', gbDetalle: 'datos en alta velocidad x 12 meses', datosExtra: 'Desde el mes 13: 250 GB',
+    { clave: 'ilimitado-79', nombre: 'Ilimitado 79.90', gb: 'Ilimitados', gbDetalle: 'datos en alta velocidad x 12 meses', datosExtra: 'Por S/ 5 más que el 69.90: datos sin límite',
       precio: '79.90', promo: { precio: '39.90', meses: 12 }, etiqueta: 'Mejor valor', cincoG: '',
-      porQue: 'Por S/ 5 más que el 69.90: datos sin límite y SMS ilimitados',
       beneficios: [ { icono: 'television-simple', nombre: 'TV360', detalle: 'x 6 meses' }, { icono: 'gift', nombre: 'Spotify', detalle: '20 GB x 6 meses' } ],
       apps: ['facebook', 'instagram', 'spotify'] },
-    { clave: 'ilimitado-55', nombre: 'Ilimitado 55.90', gb: '185 GB', gbDetalle: 'en alta velocidad', datosExtra: '125 GB del plan + 60 GB extra por portabilidad', sms: '500 SMS',
+    { clave: 'ilimitado-55', nombre: 'Ilimitado 55.90', gb: '185 GB', gbDetalle: 'en alta velocidad', datosExtra: 'El más económico', sms: '500 SMS',
       precio: '55.90', promo: { precio: '27.90', meses: 6 }, etiqueta: '', cincoG: '',
-      porQue: 'El más económico: S/ 27.90 los primeros 6 meses',
       beneficios: [ { icono: 'television-simple', nombre: 'TV360', detalle: 'x 6 meses' }, { icono: 'gift', nombre: 'Spotify', detalle: '15 GB x 6 meses' } ],
       apps: ['whatsapp', 'facebook', 'instagram', 'spotify'] },
-    { clave: 'ilimitado-105', nombre: 'Ilimitado 105.90', gb: '350 GB', gbDetalle: 'en alta velocidad', datosExtra: 'Al acabarlos, sigues sin límite en zona 5G',
+    { clave: 'ilimitado-105', nombre: 'Ilimitado 105.90', gb: '350 GB', gbDetalle: 'en alta velocidad', datosExtra: 'El que más GB trae + 5G ilimitado',
       precio: '105.90', promo: { precio: '52.90', meses: 12 }, etiqueta: '', cincoG: 'x 12 meses',
-      porQue: 'El que más GB trae, con SMS ilimitados y 10 chances en el sorteo',
       beneficios: [ { icono: 'television-simple', nombre: 'TV360', detalle: 'x 6 meses' }, { icono: 'gift', nombre: 'Spotify', detalle: '20 GB x 6 meses' } ],
       apps: ['facebook', 'instagram', 'spotify'] },
-    { clave: 'ilimitado-39', nombre: 'Ilimitado 39.90', gb: '110 GB', gbDetalle: 'en alta velocidad', datosExtra: '45 GB del plan + 65 GB extra por portabilidad', sms: '500 SMS',
+    { clave: 'ilimitado-39', nombre: 'Ilimitado 39.90', gb: '110 GB', gbDetalle: 'en alta velocidad', datosExtra: 'Precio fijo: no sube al año', sms: '500 SMS',
       precio: '39.90', promo: null, etiqueta: '', cincoG: 'x 6 meses',
-      porQue: 'Precio fijo: siempre S/ 39.90, sin subidas',
       beneficios: [ { icono: 'television-simple', nombre: 'TV360', detalle: 'x 6 meses' }, { icono: 'gift', nombre: 'Spotify', detalle: '10 GB x 6 meses' } ],
       apps: ['whatsapp', 'facebook', 'instagram', 'spotify'] },
-    { clave: 'ilimitado-99', nombre: 'Ilimitado 99.90', gb: '300 GB', gbDetalle: 'en alta velocidad', datosExtra: 'Al acabarlos, sigues sin límite en zona 5G',
+    { clave: 'ilimitado-99', nombre: 'Ilimitado 99.90', gb: '300 GB', gbDetalle: 'en alta velocidad', datosExtra: '300 GB + 5G ilimitado x 12 meses',
       precio: '99.90', promo: { precio: '49.90', meses: 12 }, etiqueta: '', cincoG: 'x 12 meses',
-      porQue: '300 GB, SMS ilimitados y 10 chances en el sorteo',
       beneficios: [ { icono: 'television-simple', nombre: 'TV360', detalle: 'x 6 meses' } ],
       apps: ['facebook', 'instagram'] }
   ],

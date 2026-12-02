@@ -347,7 +347,6 @@
     (p.beneficios || beneficiosPorDefecto(p)).forEach(function (b) {
       feats.push('<li>' + icon(b.icono || 'check-circle') + '<span><b>' + esc(b.nombre) + '</b>' + (b.detalle ? ' ' + esc(b.detalle) : '') + '</span></li>');
     });
-    if (SORTEO) feats.push('<li class="pc-chances">' + icon('gift') + '<span><b>' + chancesPlan(p) + ' chances</b> en el sorteo del Geely</span></li>');
     var apps = (p.apps || []).map(function (a) {
       return '<li class="app app--' + esc(a) + '" title="' + esc(NOMBRE_APP[a] || a) + '"><svg aria-hidden="true"><use href="' + ICONS + '#app-' + esc(a) + '"></use></svg><span class="sr-only">' + esc(NOMBRE_APP[a] || a) + '</span></li>';
     }).join('');
@@ -363,7 +362,6 @@
         '<p class="pc-gb">' + gb + '</p>' +
         '<p class="pc-speed">' + esc(p.gbDetalle || 'en alta velocidad') + '</p>' +
         '<p class="pc-extra">' + (p.datosExtra ? esc(p.datosExtra) : '&nbsp;') + '</p>' +
-        (p.porQue ? '<p class="pc-why">' + icon('check-circle') + '<span>' + esc(p.porQue) + '</span></p>' : '') +
         '<div class="pc-pricebox">' + precio + '</div>' +
         '<a class="btn btn--primary pc-cta" href="#formulario" data-elegir-plan="' + esc(p.clave) + '">Lo quiero</a>' +
         '<a class="btn btn--wa pc-wa" href="https://wa.me/" data-wa data-plan="' + esc(p.clave) + '" data-ubicacion="card" data-wa-msg="' + esc(msg) + '">' + icon('whatsapp-logo-fill') + 'Pedir por WhatsApp</a>' +
@@ -615,27 +613,18 @@
       if (p.promo) { antes.textContent = 'Antes '; var s = doc.createElement('s'); s.textContent = 'S/ ' + p.precio; antes.appendChild(s); }
     }
     box.setAttribute('data-plan', p.clave);
-    // Sorteo activo: banner amarillo con el auto, el titular del sorteo y las chances del plan.
+    // Sorteo activo: banner limpio al estilo del de Bitel (título, píldora, auto, CTA y una línea de bases).
+    // El precio y las ventajas se ocultan aquí (CSS .is-sorteo): están en las tarjetas de planes.
     if (SORTEO) {
       box.classList.add('is-sorteo');
       if (tagEl) { tagEl.textContent = SORTEO.etiqueta; tagEl.hidden = false; }
       var h1 = $('[data-headline]', box);
-      // Con ?plan= o ?titulo= (anuncio) manda el titular del anuncio; el sorteo queda en la etiqueta y debajo.
-      if (h1) { pintarResaltado(h1, SORTEO.titulo); h1.setAttribute('data-largo', ''); }
+      if (h1) { pintarResaltado(h1, SORTEO.titulo); h1.removeAttribute('data-largo'); }
       var foto = $('.offer-photo', box);
       if (foto) { foto.src = SORTEO.imagen; foto.alt = SORTEO.alt; foto.width = 840; foto.height = 500; foto.classList.add('offer-photo--auto'); }
       var planEl = $('.offer-plan', box);
-      if (planEl) {
-        planEl.textContent = '';
-        planEl.appendChild(doc.createTextNode(p.nombre + ' · '));
-        var bgb = doc.createElement('b'); bgb.textContent = p.gb.replace(/[\[\]]/g, ''); planEl.appendChild(bgb);
-        planEl.appendChild(doc.createTextNode(' + internet y llamadas ilimitadas'));
-      }
-      var extra = doc.createElement('p');
-      extra.className = 'offer-sorteo';
-      extra.textContent = SORTEO.detalle + ' · Con este plan ganas ' + chancesPlan(p) + ' chances';
-      var copy = $('.offer-copy', box);
-      if (copy) copy.appendChild(extra);
+      if (planEl) { planEl.textContent = SORTEO.pildora; planEl.className = 'offer-pill'; }
+      $$('[data-offer-cta]', box).forEach(function (b) { b.textContent = SORTEO.cta || 'Quiero participar'; });
       var vig = $('.offer-vig', box);
       var bases = doc.createElement('p');
       bases.className = 'offer-bases';
@@ -849,6 +838,7 @@
     titulo = H.porPlan[planURL];
   }
   $$('[data-headline]').forEach(function (el) {
+    if (SORTEO && el.closest('.is-sorteo')) return; // el banner del sorteo conserva su título
     if (titulo) pintarTitular(el, titulo);
     else if (!el.textContent.trim() && H.porDefecto) pintarTitular(el, H.porDefecto);
   });
@@ -935,7 +925,9 @@
 
       var data = {};
       new FormData(form).forEach(function (v, k) { data[k] = v; });
-      data.privacidad = !!(form.privacidad && form.privacidad.checked);
+      // Sin casillas: enviar el formulario implica aceptar la política de privacidad (aviso bajo el botón).
+      // La autorización para promociones es opcional y ya no se pide en el formulario.
+      data.privacidad = form.privacidad ? !!form.privacidad.checked : true;
       data.publicidad = !!(form.publicidad && form.publicidad.checked);
       data.fecha = new Date().toISOString();
       data.formulario = form.getAttribute('data-form') || '';

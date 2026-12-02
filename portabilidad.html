@@ -37,9 +37,9 @@
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/img/hero-persona.webp" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/tokens.css?v=20261025c">
-  <link rel="stylesheet" href="assets/css/bitel.css?v=20261202c">
-  <script src="assets/js/config.js?v=20261202c" defer></script>
-  <script src="assets/js/main.js?v=20261202c" defer></script>
+  <link rel="stylesheet" href="assets/css/bitel.css?v=20261202d">
+  <script src="assets/js/config.js?v=20261202d" defer></script>
+  <script src="assets/js/main.js?v=20261202d" defer></script>
 </head>
 <body data-version="bitel" class="has-sheet">
   <!-- Google Tag Manager (noscript) -->
@@ -129,15 +129,7 @@
                 <p class="field-error" id="hf-e-dni" aria-live="polite"></p>
               </div>
             </div>
-            <div class="check">
-              <input id="hf-privacidad" name="privacidad" type="checkbox" value="si" checked required aria-describedby="hf-e-privacidad">
-              <label for="hf-privacidad">Acepto la <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a> (Ley N.º 29733).</label>
-              <p class="field-error" id="hf-e-privacidad" aria-live="polite"></p>
-            </div>
-            <div class="check">
-              <input id="hf-publicidad" name="publicidad" type="checkbox" value="si" checked>
-              <label for="hf-publicidad">Quiero recibir <button class="link-btn" type="button" data-open-legal="consentimiento">promociones y novedades</button> (opcional).</label>
-            </div>
+            <p class="form-legal">Al enviar aceptas la <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>.</p>
             <p class="form-status" data-form-status role="alert"></p>
             <button class="btn btn--primary btn--lg btn--block" type="submit"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-phone"></use></svg>Llámenme</button>
           </form>
@@ -167,11 +159,6 @@
           <h2 class="section-title" id="t-planes">Descubre tu <span class="hl-text">plan ideal</span></h2>
           <p class="section-lead">¿Tu plan no te alcanza o pagas de más? Todos incluyen internet y llamadas ilimitadas.</p>
         </div>
-        <!-- Explicación en simple de "ilimitado" y del 5G (la duda más común al comparar planes) -->
-        <ul class="plans-info">
-          <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-infinity"></use></svg><p><b>¿Qué es "ilimitado"?</b> Los GB son de alta velocidad. Cuando se acaban, sigues navegando sin cortes, a menor velocidad.</p></li>
-          <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-cell-signal-full"></use></svg><p><b>5G ilimitado gratis:</b> si tu celular es 5G y estás en zona 5G, navegas sin límite aunque se acaben tus GB. Viene en los planes que pagan desde S/ 39.90 al mes.</p></li>
-        </ul>
         <div class="plans-carousel" data-carousel>
           <button class="car-btn car-prev" type="button" data-car-prev aria-label="Ver planes anteriores"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-caret-left"></use></svg></button>
           <div class="plans" data-plans="cards" data-car-track tabindex="0" role="region" aria-label="Planes Bitel por portabilidad. Desliza o usa las flechas para ver más."></div>
@@ -254,7 +241,7 @@
         <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>
         <a href="cookies.html" target="_blank" rel="noopener">Política de cookies</a>
         <a href="terminos.html" target="_blank" rel="noopener">Términos y condiciones</a>
-        <a class="libro-link" href="libro-de-reclamaciones.html"><svg viewBox="0 0 32 24" width="32" height="24" aria-hidden="true"><path d="M16 5c-3-2.4-7.6-3-13-2v17c5.4-1 10 0 13 2 3-2 7.6-3 13-2V3c-5.4-1-10-.4-13 2Z" fill="#fff" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 5v17" stroke="currentColor" stroke-width="1.6"/></svg><span>Libro de<br>Reclamaciones</span></a>
+        <a class="libro-link" href="libro-de-reclamaciones.html"><span>Libro de<br>Reclamaciones</span><svg viewBox="0 0 64 32" width="64" height="32" aria-hidden="true"><ellipse cx="32" cy="29.5" rx="27" ry="2" fill="#d9e1e6"/><path d="M32 8C24 3 12 2 3 4v21c9-2 21-1 29 4 8-5 20-6 29-4V4c-9-2-21-1-29 4Z" fill="#fff" stroke="#8a9aa6" stroke-width="1.5" stroke-linejoin="round"/><path d="M32 8v21" stroke="#8a9aa6" stroke-width="1.5"/><path d="M8 10c7-1 13 0 19 2M8 15c7-1 13 0 19 2M8 20c7-1 13 0 19 2M37 12c6-2 12-3 19-2M37 17c6-2 12-3 19-2M37 22c6-2 12-3 19-2" stroke="#c3cdd4" stroke-width="1.2" fill="none"/></svg></a>
       </nav>
       <div class="footer-copy">
         <p>© <span data-year>2026</span> <span data-distribuidor>VELTARIS CONTAC CENTER E.I.R.L.</span>. Distribuidor autorizado de Bitel. No somos el portal oficial de Viettel Perú S.A.C. Bitel y sus logotipos son marcas de Viettel Perú S.A.C.</p>
@@ -284,17 +271,7 @@
             <p class="field-error" id="ms-e-dni" aria-live="polite"></p>
           </div>
         </div>
-        <div class="qf-checks">
-          <div class="check">
-            <input id="ms-privacidad" name="privacidad" type="checkbox" value="si" checked required aria-describedby="ms-e-privacidad">
-            <label for="ms-privacidad">Acepto la <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a></label>
-            <p class="field-error" id="ms-e-privacidad" aria-live="polite"></p>
-          </div>
-          <div class="check">
-            <input id="ms-publicidad" name="publicidad" type="checkbox" value="si" checked>
-            <label for="ms-publicidad">Quiero <button class="link-btn" type="button" data-open-legal="consentimiento">promociones</button></label>
-          </div>
-        </div>
+        <p class="form-legal">Al enviar aceptas la <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>.</p>
         <p class="form-status" data-form-status role="alert"></p>
         <button class="btn btn--primary btn--block" type="submit"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-phone"></use></svg>Llámenme</button>
       </form>
@@ -317,11 +294,7 @@
           <span class="input-wrap"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-identification-card"></use></svg><input id="ds-dni" name="dni" type="text" inputmode="numeric" maxlength="11" autocomplete="off" spellcheck="false" placeholder="DNI o RUC" required aria-describedby="ds-e-dni"></span>
           <p class="field-error" id="ds-e-dni" aria-live="polite"></p>
         </div>
-        <div class="check">
-          <input id="ds-privacidad" name="privacidad" type="checkbox" value="si" checked required aria-describedby="ds-e-privacidad">
-          <label for="ds-privacidad">Acepto la <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a></label>
-          <p class="field-error" id="ds-e-privacidad" aria-live="polite"></p>
-        </div>
+        <p class="form-legal">Al enviar aceptas la <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>.</p>
         <p class="form-status" data-form-status role="alert"></p>
         <button class="btn btn--primary" type="submit"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-phone"></use></svg>Llámenme</button>
       </form>
@@ -365,15 +338,7 @@
                 <p class="field-error" id="pm-e-dni" aria-live="polite"></p>
               </div>
             </div>
-            <div class="check">
-              <input id="pm-privacidad" name="privacidad" type="checkbox" value="si" checked required aria-describedby="pm-e-privacidad">
-              <label for="pm-privacidad">Acepto la <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a> (Ley N.º 29733).</label>
-              <p class="field-error" id="pm-e-privacidad" aria-live="polite"></p>
-            </div>
-            <div class="check">
-              <input id="pm-publicidad" name="publicidad" type="checkbox" value="si" checked>
-              <label for="pm-publicidad">Quiero recibir <button class="link-btn" type="button" data-open-legal="consentimiento">promociones y novedades</button> (opcional).</label>
-            </div>
+            <p class="form-legal">Al enviar aceptas la <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>.</p>
             <p class="form-status" data-form-status role="alert"></p>
             <button class="btn btn--primary btn--lg btn--block" type="submit"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-phone"></use></svg>Llámenme</button>
             <a class="pm-wa" href="https://wa.me/51939730707?text=%28AS1%29%20Hola%2C%20quiero%20portarme%20a%20Bitel%20con%20mi%20mismo%20n%C3%BAmero." data-wa data-ubicacion="modal"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-whatsapp-logo-fill"></use></svg>Prefiero escribir por WhatsApp</a>
@@ -412,7 +377,7 @@
   </dialog>
 
   <!-- Escritorio: WhatsApp flotante (en móvil va dentro del panel inferior) -->
-  <a class="wa-float wa-float--desk" href="https://wa.me/51939730707?text=%28AS1%29%20Hola%2C%20quiero%20portarme%20a%20Bitel%20con%20mi%20mismo%20n%C3%BAmero." data-wa data-ubicacion="flotante" aria-label="Escríbenos por WhatsApp"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-whatsapp-logo-fill"></use></svg><span>¿Dudas? Escríbenos</span></a>
+  <a class="wa-float wa-float--desk" href="https://wa.me/51939730707?text=%28AS1%29%20Hola%2C%20quiero%20portarme%20a%20Bitel%20con%20mi%20mismo%20n%C3%BAmero." data-wa data-ubicacion="flotante" aria-label="Escríbenos por WhatsApp"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-whatsapp-logo-fill"></use></svg><span>Escríbenos</span></a>
 
   <div class="cookie-banner" data-cookie-banner role="region" aria-label="Aviso de cookies" hidden>
     <p>Usamos cookies propias y de Google para medir el rendimiento de nuestros anuncios. <a href="cookies.html" target="_blank" rel="noopener">Ver política de cookies</a>.</p>

@@ -607,51 +607,52 @@ a.call-head:not(.is-static):active { transform: scale(0.98); }
 .link-inactivo { color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: default; }
 
 /* ---------- Banner del sorteo de Bitel (activo hasta config.sorteo.hasta) ----------
-   Amarillo como el banner oficial del "carrazo": textos y botones pasan a azul. */
+   Limpio, como el banner oficial del "carrazo": etiqueta, título, píldora azul, el auto y el CTA.
+   Precio, ahorro y ventajas se ocultan aquí: están en las tarjetas de planes. */
 .offer.is-sorteo { background: radial-gradient(110% 90% at 100% 100%, #fff9a6 0%, rgba(255, 249, 166, 0) 60%), var(--c-accent); color: var(--c-primary-900); }
-.offer.is-sorteo::after { border-color: rgba(3, 85, 139, 0.12); }
+.offer.is-sorteo::after { border-color: rgba(3, 85, 139, 0.1); }
 .is-sorteo .offer-tag { background: var(--c-primary); color: #fff; }
-.is-sorteo h1 { color: var(--c-primary-900); }
+.is-sorteo h1 { color: var(--c-primary-900); text-transform: uppercase; letter-spacing: -0.01em; }
 .is-sorteo .hl { color: var(--c-primary); }
-.is-sorteo .offer-plan, .is-sorteo .offer-before, .is-sorteo .offer-vig { color: var(--c-primary-900); }
-.is-sorteo .offer-plan b, .is-sorteo .offer-per { color: var(--c-primary); }
-.is-sorteo .offer-before s { text-decoration-color: var(--c-price); }
-.is-sorteo .offer-save { background: var(--c-primary); color: #fff; }
+.is-sorteo .offer-price, .is-sorteo .offer-perks, .is-sorteo .offer-vig { display: none !important; }
+.offer-pill { display: inline-block; margin-top: 10px; padding: 8px 18px; border-radius: var(--r-pill); background: var(--c-primary); color: #fff; font-size: var(--fs-lg); font-weight: 800; }
+.is-sorteo .offer-mid { display: block; }
+.offer-photo--auto { display: block; width: 100%; max-width: 440px; margin-inline: auto; aspect-ratio: 840 / 500; border: 0; border-radius: var(--r-md); object-fit: cover; }
 .is-sorteo .btn--accent { background: var(--c-primary); color: #fff; box-shadow: 0 6px 16px rgba(3, 85, 139, 0.25); }
 .is-sorteo .btn--accent:hover { background: var(--c-primary-900); }
 .is-sorteo .btn--accent:focus-visible { box-shadow: 0 0 0 3px var(--c-accent), 0 0 0 6px var(--c-primary); }
-.offer-sorteo { margin-top: 8px; font-size: var(--fs-sm); font-weight: 700; color: var(--c-primary-900); }
-.offer-bases { font-size: var(--fs-xs); color: var(--c-primary-900); opacity: 0.85; }
+.offer-bases { font-size: var(--fs-xs); color: var(--c-primary-900); }
+@media (max-width: 899px) {
+  .offer.is-sorteo { grid-template-columns: minmax(0, 1fr); }
+  .is-sorteo .offer-ctas { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .is-sorteo .offer-ctas .btn { padding-inline: 8px; font-size: var(--fs-md); }
+}
 .offer-bases a { color: inherit; font-weight: 700; text-decoration: underline; }
-.is-sorteo .offer-mid { grid-template-columns: minmax(0, 1fr) 118px; align-items: center; }
-@media (max-width: 899px) { .is-sorteo .offer-now { font-size: 3rem; } }
-.offer-photo--auto { width: 118px; aspect-ratio: 840 / 500; border: 0; border-radius: var(--r-md); object-fit: cover; }
 @media (min-width: 900px) {
-  .offer.is-sorteo { grid-template-columns: minmax(0, 1fr) 300px; }
-  .is-sorteo .offer-perks { color: var(--c-primary-900); }
-  .is-sorteo .offer-perks .icon { color: var(--c-primary); }
-  .offer-photo--auto { width: 300px; align-self: center; margin-bottom: 0; border-radius: var(--r-lg); box-shadow: 0 12px 28px rgba(2, 54, 89, 0.18); }
+  .offer.is-sorteo { grid-template-columns: minmax(0, 1fr) 360px; }
+  .is-sorteo h1 { font-size: clamp(1.75rem, 1rem + 1.4vw, 2.375rem); }
+  .is-sorteo .offer-ctas .btn { padding-inline: 24px; }
+  .is-sorteo .offer-mid { display: contents; }
+  .offer-photo--auto { grid-column: 2; grid-row: 1 / span 4; align-self: center; width: 360px; max-width: none; margin: 0; border-radius: var(--r-lg); box-shadow: 0 12px 28px rgba(2, 54, 89, 0.18); }
+}
+@media (min-width: 900px) and (max-width: 1099px) {
+  .offer.is-sorteo { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* ---------- Tarjetas: "por qué este plan" (lo que da frente a los otros) ---------- */
-.pc-why { display: flex; gap: 6px; align-items: flex-start; margin-top: 10px; padding: 8px 10px; border-radius: var(--r-sm); background: var(--c-primary-50); color: var(--c-primary-900); font-size: var(--fs-xs); font-weight: 700; line-height: 1.35; text-align: left; }
-.pc-why .icon { flex-shrink: 0; width: 16px; height: 16px; color: var(--c-primary); }
-.pc-chances b { color: var(--c-price); }
-
-/* ---------- Qué es "ilimitado" y el 5G, en simple ---------- */
-.plans-info { display: grid; gap: var(--sp-3); margin: 0 auto var(--sp-5); max-width: 980px; }
-.plans-info li { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: var(--r-md); background: var(--c-surface); font-size: var(--fs-sm); line-height: 1.45; color: var(--c-ink-2); }
-.plans-info b { color: var(--c-primary-900); }
-.plans-info .icon { flex-shrink: 0; width: 22px; height: 22px; color: var(--c-primary); }
-@media (min-width: 900px) { .plans-info { grid-template-columns: 1fr 1fr; } }
-
-/* Vigencia bajo los planes: más aire respecto de las tarjetas y sin sombra */
+/* Vigencia bajo los planes: azul y amarillo de la marca, con aire respecto de las tarjetas y sin sombra */
 .plans-vig-wrap { margin-top: var(--sp-6); }
-.plans-vig { box-shadow: none; }
+.plans-vig { background: var(--c-primary); color: #fff; box-shadow: none; }
+.plans-vig .icon { color: var(--c-accent); }
 
-/* ---------- Libro de reclamaciones (footer) ---------- */
-.libro-link { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1.5px solid currentColor; border-radius: 10px; color: inherit; font-size: var(--fs-xs); font-weight: 700; line-height: 1.15; text-decoration: none; }
-.libro-link:hover { background: rgba(255, 255, 255, 0.1); }
+/* Aviso de privacidad bajo el botón (reemplaza las casillas) */
+.form-legal { font-size: 0.6875rem; line-height: 1.4; color: var(--c-ink-2); }
+.form-legal a { color: inherit; text-decoration: underline; }
+.sticky-form .form-legal { max-width: 150px; }
+
+/* ---------- Libro de reclamaciones (footer): insignia blanca como la de bitel.com.pe ---------- */
+.libro-link { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 14px 6px; border: 2px solid #cfe3f2; border-radius: 10px; background: #fff; color: #1d9ad6; font-size: 0.8125rem; font-weight: 800; line-height: 1.1; text-align: center; text-decoration: none; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12); }
+.libro-link:hover { border-color: #9fcbe9; }
+.site-footer .libro-link, .footer-links .libro-link { align-self: flex-start; color: #1d9ad6; text-decoration: none; }
 .libro-link svg { flex-shrink: 0; }
 
 /* ---------- Página: libro de reclamaciones ---------- */
