@@ -201,7 +201,7 @@ window.LANDING_CONFIG = {
      URL de la app web de Apps Script (ver _apps-script/libro-reclamaciones.gs).
      Con el placeholder, el formulario avisa que el envío no está disponible. */
   libro: {
-    endpoint: '[URL_APPS_SCRIPT]'
+    endpoint: 'https://script.google.com/macros/s/AKfycbxgb0nwYoIrbHmg39nfJD91PwURa7hP0M3TPi1raZrsE9bBYa96HfFPZzP1dmpqfHrW3g/exec'
   },
 
   // Operadores de origen (Bitel no va: es el destino).

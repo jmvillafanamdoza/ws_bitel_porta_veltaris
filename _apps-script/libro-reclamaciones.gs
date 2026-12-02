@@ -9,8 +9,8 @@
  * (Ejecutar como: yo / Quien tiene acceso: cualquier persona).
  */
 
-// Vacío = la cuenta de Google dueña del script recibe los reclamos.
-var CORREO_DESTINO = '';
+// Correo que recibe los reclamos (vacío = la cuenta de Google dueña del script).
+var CORREO_DESTINO = 'jhuamed@gmail.com';
 var NOMBRE_NEGOCIO = 'Veltaris - Portabilidad Bitel';
 var NOMBRE_HOJA = 'Reclamos';
 var PLAZO_DIAS_HABILES = 15;
