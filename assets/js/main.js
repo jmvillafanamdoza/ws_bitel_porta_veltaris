@@ -189,6 +189,12 @@
       ? 'Como te sea más cómodo. Un asesor te atiende al momento.'
       : 'Déjanos tu número y te llamamos ' + (hora < H.desde ? 'hoy' : 'mañana') + ' desde las ' + desde;
     $$('[data-atencion]').forEach(function (el) { el.textContent = txt; });
+    // Página de gracias: en horario, "en menos de N minutos"; fuera, hoy o mañana desde la hora de inicio.
+    var min = K.minutosLlamada || 5;
+    var titulo = hora >= H.desde && hora < H.hasta
+      ? '¡Listo! Te llamamos en menos de ' + min + ' minutos'
+      : '¡Listo! Te llamamos ' + (hora < H.desde ? 'hoy' : 'mañana') + ' desde las ' + desde;
+    $$('[data-gracias-titulo]').forEach(function (el) { el.textContent = titulo; });
   }
   pintarAtencion();
   setInterval(pintarAtencion, 60000);

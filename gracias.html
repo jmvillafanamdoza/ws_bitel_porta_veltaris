@@ -36,9 +36,9 @@
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/tokens.css?v=20261025c">
-  <link rel="stylesheet" href="assets/css/bitel.css?v=20261201c">
-  <script src="assets/js/config.js?v=20261201b" defer></script>
-  <script src="assets/js/main.js?v=20261201c" defer></script>
+  <link rel="stylesheet" href="assets/css/bitel.css?v=20261202a">
+  <script src="assets/js/config.js?v=20261202a" defer></script>
+  <script src="assets/js/main.js?v=20261202a" defer></script>
 </head>
 <body data-page="gracias">
   <!-- Google Tag Manager (noscript) -->
@@ -68,11 +68,16 @@
   <main id="contenido" class="section page-simple">
     <div class="wrap thanks">
       <span class="thanks-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check-circle"></use></svg></span>
-      <h1>¡Listo! Recibimos tus datos</h1>
-      <p class="section-lead">Un asesor te llamará en nuestro horario de atención, de 9 a.m. a 6 p.m., para completar tu portabilidad a Bitel.</p>
+      <!-- El título cambia según la hora de Lima (main.js, pintarGracias):
+           en horario "en menos de N minutos" (config.minutosLlamada); fuera, "hoy/mañana desde las 9 a. m." -->
+      <h1 data-gracias-titulo>¡Listo! Te llamamos en menos de 5 minutos</h1>
+      <p class="section-lead">Un asesor de Veltaris, distribuidor autorizado de Bitel, te llamará para completar tu portabilidad.</p>
+      <div class="call-alert" role="note">
+        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-phone"></use></svg>
+        <p><strong>Contesta aunque sea un número desconocido.</strong> Te llamaremos desde un número que no tienes guardado: es tu asesor de Bitel.</p>
+      </div>
       <ul class="next">
         <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-identification-card"></use></svg><span>Ten a la mano tu DNI o carné de extranjería para validar que eres titular de la línea.</span></li>
-        <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-phone"></use></svg><span>Te llamaremos desde el <b data-tel-text>939 730 787</b>. Guárdalo para reconocer la llamada.</span></li>
         <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-sim-card"></use></svg><span>No canceles tu línea actual: el cambio se hace sin que pierdas tu número.</span></li>
       </ul>
       <div class="hero-ctas">

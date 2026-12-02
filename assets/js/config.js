@@ -51,6 +51,8 @@ window.LANDING_CONFIG = {
     horarioAtencion: 'De 9 a.m. a 6 p.m.',  // texto informativo del horario de atención
     // El número del header solo se muestra en este horario (hora de Lima, 24 h).
     horarioLlamadas: { desde: 9, hasta: 18 },
+    // Página de gracias, dentro del horario de llamadas: "Te llamamos en menos de N minutos".
+    minutosLlamada: 5,
     // Los botones y enlaces de WhatsApp solo se muestran en este horario (hora de Lima, 24 h).
     horarioWhatsApp: { desde: 9, hasta: 18 }
   },
