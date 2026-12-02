@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Consent Mode v2: todo "denied" hasta que el usuario acepte cookies. Va ANTES de GTM. -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    (function () {
+      var c = null;
+      try { c = localStorage.getItem('cookie_consent'); } catch (e) {}
+      var g = c === 'granted' ? 'granted' : 'denied';
+      gtag('consent', 'default', { ad_storage: g, ad_user_data: g, ad_personalization: g, analytics_storage: g, wait_for_update: 500 });
+      window.__consentDefault = true;
+    })();
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-W9JPSV6K');</script>
+  <!-- End Google Tag Manager -->
+  <title>Libro de reclamaciones | Portabilidad Bitel</title>
+  <meta name="description" content="Libro de reclamaciones virtual de VELTARIS CONTAC CENTER E.I.R.L., distribuidor autorizado de Bitel.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#03558b">
+  <!-- <link rel="canonical" href="https://portabilidadbitel.pe/portabilidad.html"> -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_PE">
+  <meta property="og:title" content="Libro de reclamaciones | Portabilidad Bitel">
+  <meta property="og:description" content="Libro de reclamaciones virtual de VELTARIS CONTAC CENTER E.I.R.L., distribuidor autorizado de Bitel.">
+  <meta property="og:image" content="https://portabilidadbitel.pe/assets/img/og-portabilidad.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/tokens.css?v=20261025c">
+  <link rel="stylesheet" href="assets/css/bitel.css?v=20261202b">
+  <script src="assets/js/config.js?v=20261202b" defer></script>
+  <script src="assets/js/main.js?v=20261202b" defer></script>
+  <script src="assets/js/libro.js?v=20261202b" defer></script>
+</head>
+<body data-page="legal">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W9JPSV6K"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="portabilidad.html" aria-label="Bitel, distribuidor autorizado. Ir al inicio">
+        <img src="assets/img/bitel-logo-azul.png" alt="Bitel" width="98" height="29" translate="no">
+        <span class="brand-sub">Distribuidor<br>autorizado</span>
+      </a>
+      <nav class="main-nav" aria-label="Menú principal">
+        <a class="nav-link" href="portabilidad.html#planes">Planes</a>
+        <a class="nav-link" href="portabilidad.html#requisitos">Requisitos</a>
+        <a class="nav-link" href="portabilidad.html#preguntas">Preguntas frecuentes</a>
+      </nav>
+      <!-- Número del header: solo de 9 a.m. a 6 p.m. (config.contacto.horarioLlamadas).
+           En celular se puede tocar para llamar; en PC es solo informativo. -->
+      <a class="call-head" href="tel:+51939730787" data-tel data-call-head data-ubicacion="header" hidden><span class="call-ic"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-phone"></use></svg></span><span class="call-txt"><small>Llámanos</small><b data-tel-text>939 730 787</b></span></a>
+      <a class="head-cta" href="portabilidad.html#formulario" data-head-cta><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-phone"></use></svg>Te llamamos</a>
+    </div>
+  </header>
+
+  <main id="contenido" class="section page-simple">
+    <div class="wrap lr">
+      <h1>Libro de reclamaciones</h1>
+      <p class="lr-intro">Conforme al Código de Protección y Defensa del Consumidor, ponemos a tu disposición nuestro Libro de Reclamaciones virtual.</p>
+      <form class="lr-card" id="lr-form" novalidate>
+        <div class="lr-campos">
+          <h2 class="lr-hoja">Hoja de reclamación</h2>
+          <div class="lr-meta"><span>Fecha: <b id="lr-fecha"></b></span><span>N.º: se asigna al enviar</span></div>
+          <div class="lr-prov">
+            <b>Razón social:</b> VELTARIS CONTAC CENTER E.I.R.L.<br>
+            <b>RUC:</b> 20615173992<br>
+            <b>Dirección:</b> Cal. Carlos Gonzales Candamo N.º 203, Dpto. 405, San Miguel, Lima
+          </div>
+
+          <h3>1. Identificación del consumidor reclamante</h3>
+          <div class="lr-grid">
+            <div class="field"><label for="lr-nombres">Nombres *</label><input id="lr-nombres" name="nombres" type="text" autocomplete="given-name" maxlength="100"></div>
+            <div class="field"><label for="lr-apellidos">Apellidos *</label><input id="lr-apellidos" name="apellidos" type="text" autocomplete="family-name" maxlength="100"></div>
+            <div class="field"><label for="lr-tipodoc">Tipo de documento *</label><select id="lr-tipodoc" name="tipo_doc"><option value="">Selecciona</option><option>DNI</option><option>CE</option><option>Pasaporte</option><option>RUC</option></select></div>
+            <div class="field"><label for="lr-numdoc">Número de documento *</label><input id="lr-numdoc" name="num_doc" type="text" inputmode="numeric" maxlength="20"></div>
+            <div class="field lr-full"><label for="lr-resp">¿Dónde quieres recibir la respuesta? *</label><select id="lr-resp" name="tipo_respuesta"><option value="">Selecciona</option><option>Correo electrónico</option><option>Dirección domiciliaria</option></select></div>
+            <div class="field lr-full"><label for="lr-email">Correo electrónico *</label><input id="lr-email" name="email" type="email" autocomplete="email" maxlength="160"></div>
+            <div class="field lr-full"><label for="lr-dir">Dirección domiciliaria *</label><input id="lr-dir" name="direccion" type="text" autocomplete="street-address" maxlength="250"></div>
+            <div class="field"><label for="lr-tel">Teléfono (opcional)</label><input id="lr-tel" name="telefono" type="tel" autocomplete="tel" maxlength="30"></div>
+            <fieldset class="lr-full lr-radios"><legend>¿El reclamante es menor de edad?</legend>
+              <label><input type="radio" name="menor" value="Si"> Sí</label>
+              <label><input type="radio" name="menor" value="No" checked> No</label>
+            </fieldset>
+            <div class="lr-full lr-grid" id="lr-apo" hidden>
+              <div class="field"><label for="lr-apon">Padre, madre o tutor (nombre completo) *</label><input id="lr-apon" name="apoderado_nombre" type="text" maxlength="120"></div>
+              <div class="field"><label for="lr-apod">Su documento de identidad *</label><input id="lr-apod" name="apoderado_doc" type="text" maxlength="30"></div>
+            </div>
+          </div>
+
+          <h3>2. Identificación del bien contratado</h3>
+          <div class="lr-grid">
+            <div class="field"><label for="lr-bien">Bien contratado *</label><select id="lr-bien" name="bien"><option value="">Selecciona</option><option>Servicio</option><option>Producto</option></select></div>
+            <div class="field"><label for="lr-linea">Número de línea (opcional)</label><input id="lr-linea" name="pedido_num" type="text" inputmode="numeric" maxlength="40" placeholder="9 dígitos"></div>
+            <div class="field"><label for="lr-monto">Monto reclamado (opcional)</label><input id="lr-monto" name="monto" type="text" maxlength="30" placeholder="S/"></div>
+            <div class="field lr-full"><label for="lr-desc">Descripción del servicio o producto</label><textarea id="lr-desc" name="descripcion" maxlength="600" rows="3" placeholder="Ej.: portabilidad al plan Ilimitado 69.90"></textarea></div>
+          </div>
+
+          <h3>3. Detalle de la reclamación y pedido del consumidor</h3>
+          <div class="lr-grid">
+            <div class="field"><label for="lr-tipo">Tipo *</label><select id="lr-tipo" name="tipo"><option value="">Selecciona</option><option>Reclamo</option><option>Queja</option></select></div>
+            <div class="field lr-full"><label for="lr-det">Detalle *</label><textarea id="lr-det" name="detalle" maxlength="3000" rows="5"></textarea></div>
+            <div class="field lr-full"><label for="lr-pedido">Pedido (¿qué nos solicitas?) *</label><textarea id="lr-pedido" name="pedido" maxlength="2000" rows="4"></textarea></div>
+          </div>
+
+          <div class="lr-legal">
+            <p><b>Reclamo:</b> disconformidad relacionada a los productos o servicios. <b>Queja:</b> disconformidad no relacionada a los productos o servicios, o malestar o descontento respecto a la atención al público.</p>
+            <p>La formulación del reclamo no impide acudir a otras vías de solución de controversias ni es requisito previo para interponer una denuncia ante el INDECOPI.</p>
+            <p>El proveedor debe dar respuesta al reclamo o queja en un plazo no mayor a quince (15) días hábiles, el cual es improrrogable.</p>
+          </div>
+          <div class="lr-hp" aria-hidden="true"><label>No llenar<input type="text" name="web_site" tabindex="-1" autocomplete="off"></label></div>
+          <div class="check">
+            <input id="lr-acepta" type="checkbox">
+            <label for="lr-acepta">Estoy de acuerdo con los <a href="terminos.html" target="_blank" rel="noopener">Términos y condiciones</a> y la <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>. *</label>
+          </div>
+          <p class="form-status" id="lr-aviso" role="alert" hidden></p>
+          <button class="btn btn--primary btn--lg" type="submit" id="lr-enviar">Enviar</button>
+        </div>
+        <div class="lr-ok" id="lr-ok" hidden>
+          <span class="thanks-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-check-circle"></use></svg></span>
+          <h2>Recibimos tu <span id="lr-oktipo">reclamo</span></h2>
+          <p>Tu hoja de reclamación es la <b id="lr-num"></b>.</p>
+          <p>Te enviamos una copia en PDF a <b id="lr-okmail"></b>. Si no la ves, revisa tu carpeta de spam. Te responderemos en un plazo no mayor a 15 días hábiles.</p>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <img class="foot-logo" src="assets/img/bitel-logo-blanco.png" alt="Bitel" width="98" height="29" loading="lazy">
+        <address>
+          <!-- PLACEHOLDER: datos reales del distribuidor (requeridos por Google Ads) -->
+          <strong><span data-distribuidor>VELTARIS CONTAC CENTER E.I.R.L.</span>, distribuidor autorizado de Bitel</strong>
+          <span>RUC 20615173992</span>
+          <span>Llamadas: <a href="tel:+51939730787" data-tel data-ubicacion="footer"><span data-tel-text>939 730 787</span></a></span>
+          <span>WhatsApp: <a href="https://wa.me/51939730707?text=%28AS1%29%20Hola%2C%20quiero%20portarme%20a%20Bitel%20con%20mi%20mismo%20n%C3%BAmero." data-wa data-ubicacion="footer"><span data-wa-text>939 730 707</span></a></span>
+        </address>
+      </div>
+      <nav class="footer-links" aria-label="Enlaces legales">
+        <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>
+        <a href="cookies.html" target="_blank" rel="noopener">Política de cookies</a>
+        <a href="terminos.html" target="_blank" rel="noopener">Términos y condiciones</a>
+        <a class="libro-link" href="libro-de-reclamaciones.html"><svg viewBox="0 0 32 24" width="32" height="24" aria-hidden="true"><path d="M16 5c-3-2.4-7.6-3-13-2v17c5.4-1 10 0 13 2 3-2 7.6-3 13-2V3c-5.4-1-10-.4-13 2Z" fill="#fff" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 5v17" stroke="currentColor" stroke-width="1.6"/></svg><span>Libro de<br>Reclamaciones</span></a>
+      </nav>
+      <div class="footer-copy">
+        <p>© <span data-year>2026</span> <span data-distribuidor>VELTARIS CONTAC CENTER E.I.R.L.</span>. Distribuidor autorizado de Bitel. No somos el portal oficial de Viettel Perú S.A.C. Bitel y sus logotipos son marcas de Viettel Perú S.A.C.</p>
+        <p>Precios en soles, incluyen IGV. Planes, precios y promociones sujetos a la oferta vigente de Bitel, evaluación, cobertura y términos y condiciones.</p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float wa-float--page" href="https://wa.me/51939730707?text=%28AS1%29%20Hola%2C%20quiero%20portarme%20a%20Bitel%20con%20mi%20mismo%20n%C3%BAmero." data-wa data-ubicacion="flotante" aria-label="Escríbenos por WhatsApp"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-whatsapp-logo-fill"></use></svg></a>
+
+  <div class="cookie-banner" data-cookie-banner role="region" aria-label="Aviso de cookies" hidden>
+    <p>Usamos cookies propias y de Google para medir el rendimiento de nuestros anuncios. <a href="cookies.html" target="_blank" rel="noopener">Ver política de cookies</a>.</p>
+    <div class="cookie-actions">
+      <button class="btn btn--primary btn--sm" type="button" data-cookie="accept">Aceptar</button>
+      <button class="btn btn--outline btn--sm" type="button" data-cookie="reject">Rechazar</button>
+    </div>
+  </div>
+</body>
+</html>

@@ -274,6 +274,10 @@
   }
   // Precio vigente (promo si existe) y texto de meses, para banners y modal.
   function precioPlan(p) { return p.promo ? p.promo.precio : p.precio; }
+  // Sorteo de Bitel: activo hasta config.sorteo.hasta (después, banner normal y sin chances).
+  var SORTEO = C.sorteo && Date.now() < Date.parse(C.sorteo.hasta) ? C.sorteo : null;
+  // Chances según lo que paga al mes (bases: menos de S/ 49.90 = 2; desde S/ 49.90 = 10).
+  function chancesPlan(p) { return parseFloat(precioPlan(p)) >= (SORTEO.umbral10 || 49.9) - 0.001 ? 10 : 2; }
   // Ahorro total de la promo: (precio regular - promo) x meses, sin ".00".
   function ahorroTotal(p) {
     var t = p.promo ? (parseFloat(p.precio) - parseFloat(p.promo.precio)) * p.promo.meses : 0;
@@ -339,9 +343,11 @@
     var feats = [
       '<li>' + icon('infinity') + '<span>' + (p.sms ? '<b>Internet y llamadas</b> ilimitadas, ' + esc(p.sms) : '<b>Internet, llamadas y SMS</b> ilimitados') + '</span></li>'
     ];
+    if (p.cincoG) feats.push('<li>' + icon('cell-signal-full') + '<span><b>5G ilimitado gratis</b> ' + esc(p.cincoG) + '</span></li>');
     (p.beneficios || beneficiosPorDefecto(p)).forEach(function (b) {
       feats.push('<li>' + icon(b.icono || 'check-circle') + '<span><b>' + esc(b.nombre) + '</b>' + (b.detalle ? ' ' + esc(b.detalle) : '') + '</span></li>');
     });
+    if (SORTEO) feats.push('<li class="pc-chances">' + icon('gift') + '<span><b>' + chancesPlan(p) + ' chances</b> en el sorteo del Geely</span></li>');
     var apps = (p.apps || []).map(function (a) {
       return '<li class="app app--' + esc(a) + '" title="' + esc(NOMBRE_APP[a] || a) + '"><svg aria-hidden="true"><use href="' + ICONS + '#app-' + esc(a) + '"></use></svg><span class="sr-only">' + esc(NOMBRE_APP[a] || a) + '</span></li>';
     }).join('');
@@ -357,6 +363,7 @@
         '<p class="pc-gb">' + gb + '</p>' +
         '<p class="pc-speed">' + esc(p.gbDetalle || 'en alta velocidad') + '</p>' +
         '<p class="pc-extra">' + (p.datosExtra ? esc(p.datosExtra) : '&nbsp;') + '</p>' +
+        (p.porQue ? '<p class="pc-why">' + icon('check-circle') + '<span>' + esc(p.porQue) + '</span></p>' : '') +
         '<div class="pc-pricebox">' + precio + '</div>' +
         '<a class="btn btn--primary pc-cta" href="#formulario" data-elegir-plan="' + esc(p.clave) + '">Lo quiero</a>' +
         '<a class="btn btn--wa pc-wa" href="https://wa.me/" data-wa data-plan="' + esc(p.clave) + '" data-ubicacion="card" data-wa-msg="' + esc(msg) + '">' + icon('whatsapp-logo-fill') + 'Pedir por WhatsApp</a>' +
@@ -608,6 +615,37 @@
       if (p.promo) { antes.textContent = 'Antes '; var s = doc.createElement('s'); s.textContent = 'S/ ' + p.precio; antes.appendChild(s); }
     }
     box.setAttribute('data-plan', p.clave);
+    // Sorteo activo: banner amarillo con el auto, el titular del sorteo y las chances del plan.
+    if (SORTEO) {
+      box.classList.add('is-sorteo');
+      if (tagEl) { tagEl.textContent = SORTEO.etiqueta; tagEl.hidden = false; }
+      var h1 = $('[data-headline]', box);
+      // Con ?plan= o ?titulo= (anuncio) manda el titular del anuncio; el sorteo queda en la etiqueta y debajo.
+      if (h1) { pintarResaltado(h1, SORTEO.titulo); h1.setAttribute('data-largo', ''); }
+      var foto = $('.offer-photo', box);
+      if (foto) { foto.src = SORTEO.imagen; foto.alt = SORTEO.alt; foto.width = 840; foto.height = 500; foto.classList.add('offer-photo--auto'); }
+      var planEl = $('.offer-plan', box);
+      if (planEl) {
+        planEl.textContent = '';
+        planEl.appendChild(doc.createTextNode(p.nombre + ' · '));
+        var bgb = doc.createElement('b'); bgb.textContent = p.gb.replace(/[\[\]]/g, ''); planEl.appendChild(bgb);
+        planEl.appendChild(doc.createTextNode(' + internet y llamadas ilimitadas'));
+      }
+      var extra = doc.createElement('p');
+      extra.className = 'offer-sorteo';
+      extra.textContent = SORTEO.detalle + ' · Con este plan ganas ' + chancesPlan(p) + ' chances';
+      var copy = $('.offer-copy', box);
+      if (copy) copy.appendChild(extra);
+      var vig = $('.offer-vig', box);
+      var bases = doc.createElement('p');
+      bases.className = 'offer-bases';
+      bases.appendChild(doc.createTextNode(SORTEO.bases + ' '));
+      if (SORTEO.basesUrl) {
+        var aB = doc.createElement('a'); aB.href = SORTEO.basesUrl; aB.target = '_blank'; aB.rel = 'noopener'; aB.textContent = 'Ver bases';
+        bases.appendChild(aB);
+      }
+      if (vig) vig.parentNode.insertBefore(bases, vig); else box.appendChild(bases);
+    }
     $$('[data-offer-cta]', box).forEach(function (b) { b.setAttribute('data-elegir-plan', p.clave); });
     $$('[data-offer-wa]', box).forEach(function (a) {
       a.setAttribute('data-plan', p.clave);

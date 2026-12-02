@@ -605,3 +605,83 @@ a.call-head:not(.is-static):active { transform: scale(0.98); }
 
 /* "Libro de reclamaciones": se ve como enlace pero aún no lleva a ningún sitio */
 .link-inactivo { color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: default; }
+
+/* ---------- Banner del sorteo de Bitel (activo hasta config.sorteo.hasta) ----------
+   Amarillo como el banner oficial del "carrazo": textos y botones pasan a azul. */
+.offer.is-sorteo { background: radial-gradient(110% 90% at 100% 100%, #fff9a6 0%, rgba(255, 249, 166, 0) 60%), var(--c-accent); color: var(--c-primary-900); }
+.offer.is-sorteo::after { border-color: rgba(3, 85, 139, 0.12); }
+.is-sorteo .offer-tag { background: var(--c-primary); color: #fff; }
+.is-sorteo h1 { color: var(--c-primary-900); }
+.is-sorteo .hl { color: var(--c-primary); }
+.is-sorteo .offer-plan, .is-sorteo .offer-before, .is-sorteo .offer-vig { color: var(--c-primary-900); }
+.is-sorteo .offer-plan b, .is-sorteo .offer-per { color: var(--c-primary); }
+.is-sorteo .offer-before s { text-decoration-color: var(--c-price); }
+.is-sorteo .offer-save { background: var(--c-primary); color: #fff; }
+.is-sorteo .btn--accent { background: var(--c-primary); color: #fff; box-shadow: 0 6px 16px rgba(3, 85, 139, 0.25); }
+.is-sorteo .btn--accent:hover { background: var(--c-primary-900); }
+.is-sorteo .btn--accent:focus-visible { box-shadow: 0 0 0 3px var(--c-accent), 0 0 0 6px var(--c-primary); }
+.offer-sorteo { margin-top: 8px; font-size: var(--fs-sm); font-weight: 700; color: var(--c-primary-900); }
+.offer-bases { font-size: var(--fs-xs); color: var(--c-primary-900); opacity: 0.85; }
+.offer-bases a { color: inherit; font-weight: 700; text-decoration: underline; }
+.is-sorteo .offer-mid { grid-template-columns: minmax(0, 1fr) 118px; align-items: center; }
+@media (max-width: 899px) { .is-sorteo .offer-now { font-size: 3rem; } }
+.offer-photo--auto { width: 118px; aspect-ratio: 840 / 500; border: 0; border-radius: var(--r-md); object-fit: cover; }
+@media (min-width: 900px) {
+  .offer.is-sorteo { grid-template-columns: minmax(0, 1fr) 300px; }
+  .is-sorteo .offer-perks { color: var(--c-primary-900); }
+  .is-sorteo .offer-perks .icon { color: var(--c-primary); }
+  .offer-photo--auto { width: 300px; align-self: center; margin-bottom: 0; border-radius: var(--r-lg); box-shadow: 0 12px 28px rgba(2, 54, 89, 0.18); }
+}
+
+/* ---------- Tarjetas: "por qué este plan" (lo que da frente a los otros) ---------- */
+.pc-why { display: flex; gap: 6px; align-items: flex-start; margin-top: 10px; padding: 8px 10px; border-radius: var(--r-sm); background: var(--c-primary-50); color: var(--c-primary-900); font-size: var(--fs-xs); font-weight: 700; line-height: 1.35; text-align: left; }
+.pc-why .icon { flex-shrink: 0; width: 16px; height: 16px; color: var(--c-primary); }
+.pc-chances b { color: var(--c-price); }
+
+/* ---------- Qué es "ilimitado" y el 5G, en simple ---------- */
+.plans-info { display: grid; gap: var(--sp-3); margin: 0 auto var(--sp-5); max-width: 980px; }
+.plans-info li { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: var(--r-md); background: var(--c-surface); font-size: var(--fs-sm); line-height: 1.45; color: var(--c-ink-2); }
+.plans-info b { color: var(--c-primary-900); }
+.plans-info .icon { flex-shrink: 0; width: 22px; height: 22px; color: var(--c-primary); }
+@media (min-width: 900px) { .plans-info { grid-template-columns: 1fr 1fr; } }
+
+/* Vigencia bajo los planes: más aire respecto de las tarjetas y sin sombra */
+.plans-vig-wrap { margin-top: var(--sp-6); }
+.plans-vig { box-shadow: none; }
+
+/* ---------- Libro de reclamaciones (footer) ---------- */
+.libro-link { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1.5px solid currentColor; border-radius: 10px; color: inherit; font-size: var(--fs-xs); font-weight: 700; line-height: 1.15; text-decoration: none; }
+.libro-link:hover { background: rgba(255, 255, 255, 0.1); }
+.libro-link svg { flex-shrink: 0; }
+
+/* ---------- Página: libro de reclamaciones ---------- */
+.lr { max-width: 760px; }
+.lr h1 { font-size: var(--fs-2xl); font-weight: 800; }
+.lr-intro { margin-top: var(--sp-2); color: var(--c-ink-2); }
+.lr-card { margin-top: var(--sp-5); padding: var(--sp-5) var(--sp-4); border: 1px solid var(--c-primary-15); border-radius: var(--r-lg); background: var(--c-bg); box-shadow: var(--sh-2); }
+.lr-hoja { text-align: center; font-size: var(--fs-xl); font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; }
+.lr-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: var(--sp-3); padding: 8px 12px; border-radius: var(--r-sm); background: var(--c-surface); font-size: var(--fs-sm); }
+.lr-prov { margin-top: var(--sp-2); padding: 10px 12px; border-radius: var(--r-sm); background: var(--c-primary-50); font-size: var(--fs-sm); line-height: 1.6; }
+.lr h3 { margin: var(--sp-5) 0 var(--sp-3); font-size: var(--fs-sm); font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; color: var(--c-primary-900); }
+.lr-grid { display: grid; gap: var(--sp-3); }
+.lr-grid[hidden] { display: none; }
+@media (min-width: 600px) { .lr-grid { grid-template-columns: 1fr 1fr; } .lr-full { grid-column: 1 / -1; } }
+.lr .field select, .lr .field textarea {
+  width: 100%; min-height: 48px; padding: 10px 14px; border: 2px solid rgba(3, 85, 139, 0.45); border-radius: var(--r-sm);
+  background: #f3f8fc; font: inherit; font-size: var(--fs-md); color: var(--c-ink-strong);
+}
+.lr .field textarea { resize: vertical; line-height: 1.45; }
+.lr .field select:focus, .lr .field textarea:focus { border-color: var(--c-primary); box-shadow: var(--focus); outline: none; background: var(--c-bg); }
+.lr [aria-invalid='true'] { border-color: var(--c-danger) !important; }
+.lr-radios { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0; padding: 0; border: 0; font-size: var(--fs-sm); }
+.lr-radios legend { width: 100%; margin-bottom: 4px; font-weight: 600; color: var(--c-ink-strong); }
+.lr-radios label { display: inline-flex; align-items: center; gap: 6px; }
+.lr-legal { margin: var(--sp-5) 0 var(--sp-3); font-size: var(--fs-xs); line-height: 1.5; color: var(--c-ink-2); }
+.lr-legal p + p { margin-top: 6px; }
+.lr-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.lr .check { margin-bottom: var(--sp-3); }
+.lr .form-status[hidden] { display: none; }
+.lr-campos[hidden], .lr-ok[hidden] { display: none; }
+.lr-ok { padding: var(--sp-5) 0; text-align: center; }
+.lr-ok h2 { margin-top: var(--sp-3); font-size: var(--fs-xl); font-weight: 800; }
+.lr-ok p { margin-top: var(--sp-2); color: var(--c-ink-2); }
