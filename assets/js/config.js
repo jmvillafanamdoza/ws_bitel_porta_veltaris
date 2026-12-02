@@ -139,10 +139,10 @@ window.LANDING_CONFIG = {
     porPlan: {
       'ilimitado-39': 'Todo ilimitado a *S/ 39.90* con tu mismo número',
       'ilimitado-55': '185 GB a *mitad de precio*',
-      'ilimitado-69': '220 GB a *mitad de precio*',
+      'ilimitado-69': '250 GB a *mitad de precio*',
       'ilimitado-79': 'Internet ilimitado a *mitad de precio*',
-      'ilimitado-99': '300 GB + 5G ilimitado a *mitad de precio*',
-      'ilimitado-105': '350 GB + 5G ilimitado a *mitad de precio*'
+      'ilimitado-99': '400 GB + 5G ilimitado a *mitad de precio*',
+      'ilimitado-105': '500 GB + 5G ilimitado a *mitad de precio*'
     }
   },
 
@@ -167,9 +167,10 @@ window.LANDING_CONFIG = {
      cincoG: texto del beneficio 5G ilimitado gratis. Según las bases de "Promoción Datos 5G"
      (dic. 2026) depende de lo que el cliente paga al mes: S/ 39.90 = 6 meses;
      S/ 49.90 a 99.80 = 12 meses. Los que pagan menos de S/ 39.90 (55.90 y 69.90 con promo) no lo tienen.
-     El 79.90 ya tiene datos ilimitados en 4G y 5G por 12 meses (promo "Porta Ilimitado 79.90"). */
+     El 79.90 ya tiene datos ilimitados en 4G y 5G por 12 meses (promo "Porta Ilimitado 79.90"); desde el mes 13, 300 GB.
+     02/12/2026: Bitel subió los GB: 69.90 220→250, 79.90 250→300, 99.90 300→400, 105.90 350→500 (verificado en bitel.com.pe). */
   planes: [
-    { clave: 'ilimitado-69', nombre: 'Ilimitado 69.90', gb: '220 GB', gbDetalle: 'en alta velocidad', datosExtra: 'El equilibrio entre GB y precio', sms: '500 SMS',
+    { clave: 'ilimitado-69', nombre: 'Ilimitado 69.90', gb: '250 GB', gbDetalle: 'en alta velocidad', datosExtra: 'El equilibrio entre GB y precio', sms: '500 SMS',
       precio: '69.90', promo: { precio: '34.90', meses: 12 }, etiqueta: 'Recomendado', cincoG: '',
       beneficios: [ { icono: 'television-simple', nombre: 'TV360', detalle: 'x 6 meses' }, { icono: 'gift', nombre: 'Spotify', detalle: '15 GB x 6 meses' } ],
       apps: ['facebook', 'instagram', 'spotify'] },
@@ -181,7 +182,7 @@ window.LANDING_CONFIG = {
       precio: '55.90', promo: { precio: '27.90', meses: 6 }, etiqueta: '', cincoG: '',
       beneficios: [ { icono: 'television-simple', nombre: 'TV360', detalle: 'x 6 meses' }, { icono: 'gift', nombre: 'Spotify', detalle: '15 GB x 6 meses' } ],
       apps: ['whatsapp', 'facebook', 'instagram', 'spotify'] },
-    { clave: 'ilimitado-105', nombre: 'Ilimitado 105.90', gb: '350 GB', gbDetalle: 'en alta velocidad', datosExtra: 'El que más GB trae + 5G ilimitado',
+    { clave: 'ilimitado-105', nombre: 'Ilimitado 105.90', gb: '500 GB', gbDetalle: 'en alta velocidad', datosExtra: 'El que más GB trae + 5G ilimitado',
       precio: '105.90', promo: { precio: '52.90', meses: 12 }, etiqueta: '', cincoG: 'x 12 meses',
       beneficios: [ { icono: 'television-simple', nombre: 'TV360', detalle: 'x 6 meses' }, { icono: 'gift', nombre: 'Spotify', detalle: '20 GB x 6 meses' } ],
       apps: ['facebook', 'instagram', 'spotify'] },
@@ -189,7 +190,7 @@ window.LANDING_CONFIG = {
       precio: '39.90', promo: null, etiqueta: '', cincoG: 'x 6 meses',
       beneficios: [ { icono: 'television-simple', nombre: 'TV360', detalle: 'x 6 meses' }, { icono: 'gift', nombre: 'Spotify', detalle: '10 GB x 6 meses' } ],
       apps: ['whatsapp', 'facebook', 'instagram', 'spotify'] },
-    { clave: 'ilimitado-99', nombre: 'Ilimitado 99.90', gb: '300 GB', gbDetalle: 'en alta velocidad', datosExtra: '300 GB + 5G ilimitado x 12 meses',
+    { clave: 'ilimitado-99', nombre: 'Ilimitado 99.90', gb: '400 GB', gbDetalle: 'en alta velocidad', datosExtra: '400 GB + 5G ilimitado x 12 meses',
       precio: '99.90', promo: { precio: '49.90', meses: 12 }, etiqueta: '', cincoG: 'x 12 meses',
       beneficios: [ { icono: 'television-simple', nombre: 'TV360', detalle: 'x 6 meses' } ],
       apps: ['facebook', 'instagram'] }
