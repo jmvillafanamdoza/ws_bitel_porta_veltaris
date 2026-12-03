@@ -700,3 +700,15 @@ a.call-head:not(.is-static):active { transform: scale(0.98); }
 .lr-ok { padding: var(--sp-5) 0; text-align: center; }
 .lr-ok h2 { margin-top: var(--sp-3); font-size: var(--fs-xl); font-weight: 800; }
 .lr-ok p { margin-top: var(--sp-2); color: var(--c-ink-2); }
+
+/* ---------- Ajustes de conversión en celular (03/12/2026) ---------- */
+/* Banner del sorteo: línea de precio para no perder la concordancia con el anuncio */
+.offer-sprice { margin-top: 10px; font-size: var(--fs-md); font-weight: 700; line-height: 1.3; color: var(--c-primary-900); }
+.offer-sprice b { font-size: 1.375rem; font-weight: 900; color: var(--c-price); white-space: nowrap; }
+/* Tarjetas: beneficios compactos (sin precio regular ni apps) para que entren enteras en pantalla */
+.pc-feats { gap: 4px; margin-top: var(--sp-3); padding-top: var(--sp-2); font-size: var(--fs-xs); }
+.pc-feats .icon { width: 16px; height: 16px; }
+.pc-price { margin-top: 6px; }
+/* 3 pasos: sin la foto decorativa en celular (en escritorio va al costado y no suma alto) */
+@media (max-width: 899px) { .porta-media { display: none; } }
+.offer-sprice .nw { white-space: nowrap; }

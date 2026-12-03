@@ -331,12 +331,10 @@
     var ahorro = p.promo ? Math.round((1 - parseFloat(p.promo.precio) / parseFloat(p.precio)) * 100) : 0;
     var precio = p.promo
       ? '<p class="pc-off">' + (ahorro > 0 ? ahorro + '% de descuento' : 'Promoción') + ' x ' + esc(p.promo.meses) + ' meses</p>' +
-        '<p class="pc-before">Precio regular <s>S/ ' + esc(p.precio) + '</s></p>' +
         '<p class="pc-price">' + precioPartido(p.promo.precio) + '</p>' +
         '<p class="pc-per">al mes x ' + esc(p.promo.meses) + ' meses, luego S/ ' + esc(p.precio) + '</p>' +
         '<p class="pc-save">Ahorras S/ ' + ahorroTotal(p) + '</p>'
       : '<p class="pc-off pc-off--plain">Precio fijo</p>' +
-        '<p class="pc-before">&nbsp;</p>' +
         '<p class="pc-price">' + precioPartido(p.precio) + '</p>' +
         '<p class="pc-per">al mes</p>' +
         '<p class="pc-save pc-save--vacio" aria-hidden="true">&nbsp;</p>';
@@ -347,9 +345,6 @@
     (p.beneficios || beneficiosPorDefecto(p)).forEach(function (b) {
       feats.push('<li>' + icon(b.icono || 'check-circle') + '<span><b>' + esc(b.nombre) + '</b>' + (b.detalle ? ' ' + esc(b.detalle) : '') + '</span></li>');
     });
-    var apps = (p.apps || []).map(function (a) {
-      return '<li class="app app--' + esc(a) + '" title="' + esc(NOMBRE_APP[a] || a) + '"><svg aria-hidden="true"><use href="' + ICONS + '#app-' + esc(a) + '"></use></svg><span class="sr-only">' + esc(NOMBRE_APP[a] || a) + '</span></li>';
-    }).join('');
     var msg = mensajeWA(p);
     return '<article class="pc' + (destacado ? ' is-featured' : '') + '">' +
       (destacado ? '<p class="pc-flag">' + esc(p.etiqueta) + '</p>' : '') +
@@ -366,7 +361,6 @@
         '<a class="btn btn--primary pc-cta" href="#formulario" data-elegir-plan="' + esc(p.clave) + '">Lo quiero</a>' +
         '<a class="btn btn--wa pc-wa" href="https://wa.me/" data-wa data-plan="' + esc(p.clave) + '" data-ubicacion="card" data-wa-msg="' + esc(msg) + '">' + icon('whatsapp-logo-fill') + 'Pedir por WhatsApp</a>' +
         '<ul class="pc-feats">' + feats.join('') + '</ul>' +
-        (apps ? '<div class="pc-appsbox"><p class="pc-title">Apps ilimitadas</p><ul class="pc-apps">' + apps + '</ul></div>' : '') +
       '</div>' +
     '</article>';
   }
@@ -642,6 +636,21 @@
           if (SORTEO.celularesImg) { var celI = doc.createElement('img'); celI.src = SORTEO.celularesImg; celI.alt = ''; celI.width = 44; celI.height = 44; cel.appendChild(celI); }
           planEl.parentNode.insertBefore(cel, planEl.nextSibling);
         }
+        // Precio visible en la primera pantalla: el plan del anuncio (?plan=) o el más barato con promo.
+        var sp = doc.createElement('p'); sp.className = 'offer-sprice';
+        var pBarato = planes.filter(function (x) { return x.promo; }).sort(function (x, y) { return parseFloat(x.promo.precio) - parseFloat(y.promo.precio); })[0];
+        if (planPorClave[planURL]) {
+          sp.appendChild(doc.createTextNode(p.nombre + ' a '));
+          var bP = doc.createElement('b'); bP.textContent = 'S/ ' + precioPlan(p); sp.appendChild(bP);
+          sp.appendChild(doc.createTextNode(p.promo ? ' al mes x ' + p.promo.meses + ' meses' : ' al mes'));
+        } else if (C.desde || pBarato) {
+          // Mismo "desde" que la barra superior (config.desde), para no mostrar dos precios distintos.
+          sp.appendChild(doc.createTextNode('Planes ilimitados desde '));
+          var nw = doc.createElement('span'); nw.className = 'nw';
+          var bB = doc.createElement('b'); bB.textContent = 'S/ ' + (C.desde || pBarato.promo.precio); nw.appendChild(bB);
+          nw.appendChild(doc.createTextNode(' al mes')); sp.appendChild(nw);
+        }
+        if (sp.firstChild) (cel && cel.parentNode ? cel : planEl).insertAdjacentElement('afterend', sp);
       }
       $$('[data-offer-cta]', box).forEach(function (b) { b.textContent = SORTEO.cta || 'Quiero participar'; });
       var vig = $('.offer-vig', box);
