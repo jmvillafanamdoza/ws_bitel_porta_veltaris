@@ -712,3 +712,9 @@ a.call-head:not(.is-static):active { transform: scale(0.98); }
 /* 3 pasos: sin la foto decorativa en celular (en escritorio va al costado y no suma alto) */
 @media (max-width: 899px) { .porta-media { display: none; } }
 .offer-sprice .nw { white-space: nowrap; }
+/* Filtro de elegibilidad visible arriba (evita leads que no se pueden portar) */
+.perks-elig { display: flex; align-items: center; justify-content: center; gap: 6px; margin: var(--sp-3) 0 0; padding: 6px 12px; border-radius: var(--r-pill); background: var(--c-primary-50); color: var(--c-primary-900); font-size: var(--fs-xs); font-weight: 700; text-align: center; }
+.perks-elig .icon { width: 16px; height: 16px; padding: 0; background: none; flex-shrink: 0; color: var(--c-primary); }
+.perks-elig + ul { padding-top: var(--sp-3); }
+/* WhatsApp flotante encima del panel, sin montarse sobre su título */
+.wa-float--sheet { top: -70px; border-width: 0; }
