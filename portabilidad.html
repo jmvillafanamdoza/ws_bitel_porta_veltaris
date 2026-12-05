@@ -37,9 +37,9 @@
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/img/hero-persona.webp" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/tokens.css?v=20261025c">
-  <link rel="stylesheet" href="assets/css/bitel.css?v=20261204a">
-  <script src="assets/js/config.js?v=20261204a" defer></script>
-  <script src="assets/js/main.js?v=20261204a" defer></script>
+  <link rel="stylesheet" href="assets/css/bitel.css?v=20261205a">
+  <script src="assets/js/config.js?v=20261205a" defer></script>
+  <script src="assets/js/main.js?v=20261205a" defer></script>
 </head>
 <body data-version="bitel" class="has-sheet">
   <!-- Google Tag Manager (noscript) -->
@@ -59,11 +59,8 @@
         <a class="nav-link" href="#requisitos">Requisitos</a>
         <a class="nav-link" href="#preguntas">Preguntas frecuentes</a>
       </nav>
-      <!-- Número del header: solo de 9 a.m. a 6 p.m. (config.contacto.horarioLlamadas).
-           En celular se puede tocar para llamar; en PC es solo informativo. -->
-      <a class="call-head" href="tel:+51939730787" data-tel data-call-head data-ubicacion="header" hidden><span class="call-ic"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-phone"></use></svg></span><span class="call-txt"><small>Llámanos</small><b data-tel-text>939 730 787</b></span></a>
-      <!-- Fuera del horario de llamadas: botón que abre el formulario -->
-      <button class="head-cta" type="button" data-open-modal data-ubicacion="header" data-head-cta><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-phone"></use></svg>Te llamamos</button>
+      <!-- Header: WhatsApp (la web es solo por WhatsApp; ver config.contacto) -->
+      <a class="head-cta head-cta--wa" href="https://wa.me/51939730707?text=%28AS1%29%20Hola%2C%20quiero%20portarme%20a%20Bitel%20con%20mi%20mismo%20n%C3%BAmero." data-wa data-wa-generico data-ubicacion="header"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-whatsapp-logo-fill"></use></svg>WhatsApp</a>
     </div>
   </header>
 
@@ -72,7 +69,7 @@
       <div class="wrap promo-strip-inner">
         <p>Pásate a <span translate="no">Bitel</span> y llévate internet ilimitado</p>
         <p>Tu plan desde: <strong>S/ <span data-desde>39.90</span></strong></p>
-        <button class="btn btn--outline btn--sm" type="button" data-open-modal data-ubicacion="barra-promo">Lo quiero</button>
+        <a class="btn btn--wa btn--sm" href="https://wa.me/51939730707?text=%28AS1%29%20Hola%2C%20quiero%20portarme%20a%20Bitel%20con%20mi%20mismo%20n%C3%BAmero." data-wa data-wa-generico data-ubicacion="barra-promo"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-whatsapp-logo-fill"></use></svg>Escríbenos</a>
       </div>
     </section>
 
@@ -101,38 +98,23 @@
             <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-truck"></use></svg>Chip gratis a domicilio</li>
           </ul>
           <div class="offer-ctas">
-            <button class="btn btn--accent btn--lg" type="button" data-elegir-plan="ilimitado-55" data-ubicacion="banner" data-offer-cta>Lo quiero</button>
-            <a class="btn btn--wa btn--lg" href="https://wa.me/51939730707?text=%28AS1%29%20Hola%2C%20quiero%20portarme%20a%20Bitel%20con%20mi%20mismo%20n%C3%BAmero." data-wa data-ubicacion="hero" data-offer-wa><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-whatsapp-logo-fill"></use></svg>WhatsApp</a>
+            <a class="btn btn--wa btn--lg" href="https://wa.me/51939730707?text=%28AS1%29%20Hola%2C%20quiero%20portarme%20a%20Bitel%20con%20mi%20mismo%20n%C3%BAmero." data-wa data-ubicacion="banner" data-offer-wa data-offer-cta><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-whatsapp-logo-fill"></use></svg><span data-cta-text>Escríbenos por WhatsApp</span></a>
           </div>
           <p class="offer-vig" data-promo-vig hidden></p>
         </div>
 
         <aside class="hero-form" id="formulario" aria-labelledby="hf-title">
           <div class="hero-form-head">
-            <span class="hf-ic" aria-hidden="true"><svg class="icon"><use href="assets/icons.svg#i-headset"></use></svg></span>
+            <span class="hf-ic" aria-hidden="true"><svg class="icon"><use href="assets/icons.svg#i-whatsapp-logo-fill"></use></svg></span>
             <div>
               <p class="hf-kicker">¡Cámbiate ahora!</p>
-              <h2 id="hf-title">Déjanos tu número y te llamamos</h2>
+              <h2 id="hf-title">Escríbenos y un asesor te atiende</h2>
             </div>
           </div>
-          <form class="quick-form" data-lead-form data-form="hero" novalidate aria-labelledby="hf-title">
-            <input type="hidden" name="plan" value="">
-            <div class="qf-row">
-              <div class="field">
-                <label for="hf-telefono">Número a portar</label>
-                <span class="input-wrap"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-phone"></use></svg><input id="hf-telefono" name="telefono" type="tel" inputmode="numeric" maxlength="9" autocomplete="tel-national" spellcheck="false" placeholder="9 dígitos" required aria-describedby="hf-e-telefono"></span>
-                <p class="field-error" id="hf-e-telefono" aria-live="polite"></p>
-              </div>
-              <div class="field">
-                <label for="hf-dni">DNI o RUC</label>
-                <span class="input-wrap"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-identification-card"></use></svg><input id="hf-dni" name="dni" type="text" inputmode="numeric" maxlength="11" autocomplete="off" spellcheck="false" placeholder="8 u 11 dígitos" required aria-describedby="hf-e-dni"></span>
-                <p class="field-error" id="hf-e-dni" aria-live="polite"></p>
-              </div>
-            </div>
-            <p class="form-legal">Al enviar aceptas la <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>.</p>
-            <p class="form-status" data-form-status role="alert"></p>
-            <button class="btn btn--primary btn--lg btn--block" type="submit"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-phone"></use></svg>Llámenme</button>
-          </form>
+          <p class="hf-sub">Te ayudamos con tu portabilidad por WhatsApp, sin llenar formularios.</p>
+          <a class="btn btn--wa btn--lg btn--block hf-wa" href="https://wa.me/51939730707?text=%28AS1%29%20Hola%2C%20quiero%20portarme%20a%20Bitel%20con%20mi%20mismo%20n%C3%BAmero." data-wa data-wa-generico data-ubicacion="formulario-hero"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-whatsapp-logo-fill"></use></svg>Escríbenos por WhatsApp</a>
+          <p class="wa-nota" data-wa-nota hidden></p>
+          <button class="link-btn hf-llamar" type="button" data-open-modal data-ubicacion="formulario-hero">¿Prefieres que te llamemos?</button>
           <ul class="hf-trust">
             <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-seal-percent"></use></svg>Portabilidad sin costo</li>
             <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-shield-check"></use></svg>Tus datos protegidos</li>
@@ -177,7 +159,7 @@
           <h2 class="section-title" id="t-porta">Pásate a <span translate="no">Bitel</span> <span class="hl-text">en 3 pasos</span></h2>
           <ol class="steps">
             <li><span class="step-n">1</span><div><p class="step-t">Elige tu plan</p><p class="step-d">Todos con internet y llamadas ilimitadas.</p></div></li>
-            <li><span class="step-n">2</span><div><p class="step-t">Déjanos tu número, llámanos o escríbenos</p><p class="step-d" data-atencion>Como te sea más cómodo. Un asesor te atiende al momento.</p></div></li>
+            <li><span class="step-n">2</span><div><p class="step-t">Escríbenos por WhatsApp</p><p class="step-d" data-atencion>Como te sea más cómodo. Un asesor te atiende al momento.</p></div></li>
             <li><span class="step-n">3</span><div><p class="step-t">Te ayudamos con la portabilidad</p><p class="step-d">Un asesor hace el trámite contigo de principio a fin.</p></div></li>
           </ol>
           <div class="reqs">
@@ -189,7 +171,7 @@
               <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-receipt"></use></svg>No tener deudas vencidas con tu operador actual</li>
             </ul>
           </div>
-          <button class="btn btn--accent btn--lg porta-cta" type="button" data-open-modal data-ubicacion="requisitos">Quiero cambiarme a <span translate="no">Bitel</span></button>
+          <a class="btn btn--wa btn--lg porta-cta" href="https://wa.me/51939730707?text=%28AS1%29%20Hola%2C%20quiero%20portarme%20a%20Bitel%20con%20mi%20mismo%20n%C3%BAmero." data-wa data-wa-generico data-ubicacion="requisitos"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-whatsapp-logo-fill"></use></svg>Quiero cambiarme a <span translate="no">Bitel</span></a>
         </div>
         <div class="porta-media">
           <img src="assets/img/porta-bitel-5g.webp" alt="Hombre con gorra sorprendido mientras navega en su celular" width="750" height="737" loading="lazy" decoding="async">
@@ -251,54 +233,24 @@
     </div>
   </footer>
 
-  <!-- Móvil: panel con formulario + WhatsApp flotante -->
+  <!-- Móvil: panel fijo con WhatsApp (la llamada queda como opción secundaria) -->
   <div class="m-sheet" data-sheet>
-    <a class="wa-float wa-float--sheet" href="https://wa.me/51939730707?text=%28AS1%29%20Hola%2C%20quiero%20portarme%20a%20Bitel%20con%20mi%20mismo%20n%C3%BAmero." data-wa data-ubicacion="flotante" aria-label="Escríbenos por WhatsApp"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-whatsapp-logo-fill"></use></svg></a>
-    <div class="m-sheet-panel" id="ms-panel" role="region" aria-labelledby="ms-title">
-      <div class="m-sheet-head">
-        <h2 id="ms-title">Déjanos tu número y te llamamos</h2>
-      </div>
-      <form class="quick-form quick-form--compact" data-lead-form data-form="panel-movil" novalidate aria-labelledby="ms-title">
-        <input type="hidden" name="plan" value="">
-        <div class="qf-row">
-          <div class="field">
-            <label class="sr-only" for="ms-telefono">Número a portar</label>
-            <span class="input-wrap"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-phone"></use></svg><input id="ms-telefono" name="telefono" type="tel" inputmode="numeric" maxlength="9" autocomplete="tel-national" spellcheck="false" placeholder="Tu celular" required aria-describedby="ms-e-telefono"></span>
-            <p class="field-error" id="ms-e-telefono" aria-live="polite"></p>
-          </div>
-          <div class="field">
-            <label class="sr-only" for="ms-dni">DNI o RUC</label>
-            <span class="input-wrap"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-identification-card"></use></svg><input id="ms-dni" name="dni" type="text" inputmode="numeric" maxlength="11" autocomplete="off" spellcheck="false" placeholder="DNI o RUC" required aria-describedby="ms-e-dni"></span>
-            <p class="field-error" id="ms-e-dni" aria-live="polite"></p>
-          </div>
-        </div>
-        <p class="form-legal">Al enviar aceptas la <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>.</p>
-        <p class="form-status" data-form-status role="alert"></p>
-        <button class="btn btn--primary btn--block" type="submit"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-phone"></use></svg>Llámenme</button>
-      </form>
+    <div class="m-sheet-panel m-sheet-panel--wa" id="ms-panel" role="region" aria-label="Contacto por WhatsApp">
+      <a class="btn btn--wa btn--block ms-wa" href="https://wa.me/51939730707?text=%28AS1%29%20Hola%2C%20quiero%20portarme%20a%20Bitel%20con%20mi%20mismo%20n%C3%BAmero." data-wa data-wa-generico data-ubicacion="panel-movil"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-whatsapp-logo-fill"></use></svg>Escríbenos por WhatsApp</a>
+      <p class="wa-nota" data-wa-nota hidden></p>
+      <button class="link-btn ms-llamar" type="button" data-open-modal data-ubicacion="panel-movil">Prefiero que me llamen</button>
     </div>
   </div>
 
   <!-- Escritorio: barra fija con formulario al salir del hero -->
   <section class="d-sticky" data-dsticky aria-labelledby="ds-title" inert>
     <div class="wrap d-sticky-inner">
-      <p class="d-sticky-text" id="ds-title">Déjanos tus datos y <strong>te llamamos</strong></p>
-      <form class="sticky-form" data-lead-form data-form="barra-escritorio" novalidate aria-labelledby="ds-title">
-        <input type="hidden" name="plan" value="">
-        <div class="field">
-          <label class="sr-only" for="ds-telefono">Número a portar</label>
-          <span class="input-wrap"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-phone"></use></svg><input id="ds-telefono" name="telefono" type="tel" inputmode="numeric" maxlength="9" autocomplete="tel-national" spellcheck="false" placeholder="Tu celular" required aria-describedby="ds-e-telefono"></span>
-          <p class="field-error" id="ds-e-telefono" aria-live="polite"></p>
-        </div>
-        <div class="field">
-          <label class="sr-only" for="ds-dni">DNI o RUC</label>
-          <span class="input-wrap"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-identification-card"></use></svg><input id="ds-dni" name="dni" type="text" inputmode="numeric" maxlength="11" autocomplete="off" spellcheck="false" placeholder="DNI o RUC" required aria-describedby="ds-e-dni"></span>
-          <p class="field-error" id="ds-e-dni" aria-live="polite"></p>
-        </div>
-        <p class="form-legal">Al enviar aceptas la <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>.</p>
-        <p class="form-status" data-form-status role="alert"></p>
-        <button class="btn btn--primary" type="submit"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-phone"></use></svg>Llámenme</button>
-      </form>
+      <p class="d-sticky-text" id="ds-title">¿Listo para pasarte a <span translate="no">Bitel</span>? <b>Escríbenos y un asesor te atiende</b></p>
+      <div class="d-sticky-acc">
+        <p class="wa-nota" data-wa-nota hidden></p>
+        <button class="link-btn" type="button" data-open-modal data-ubicacion="barra-escritorio">Prefiero que me llamen</button>
+        <a class="btn btn--wa" href="https://wa.me/51939730707?text=%28AS1%29%20Hola%2C%20quiero%20portarme%20a%20Bitel%20con%20mi%20mismo%20n%C3%BAmero." data-wa data-wa-generico data-ubicacion="barra-escritorio"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-whatsapp-logo-fill"></use></svg>Escríbenos por WhatsApp</a>
+      </div>
     </div>
   </section>
 
@@ -332,11 +284,6 @@
                 <label for="pm-telefono">Número a portar</label>
                 <span class="input-wrap"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-phone"></use></svg><input id="pm-telefono" name="telefono" type="tel" inputmode="numeric" maxlength="9" autocomplete="tel-national" spellcheck="false" placeholder="9 dígitos" required aria-describedby="pm-e-telefono"></span>
                 <p class="field-error" id="pm-e-telefono" aria-live="polite"></p>
-              </div>
-              <div class="field">
-                <label for="pm-dni">DNI o RUC</label>
-                <span class="input-wrap"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-identification-card"></use></svg><input id="pm-dni" name="dni" type="text" inputmode="numeric" maxlength="11" autocomplete="off" spellcheck="false" placeholder="8 u 11 dígitos" required aria-describedby="pm-e-dni"></span>
-                <p class="field-error" id="pm-e-dni" aria-live="polite"></p>
               </div>
             </div>
             <p class="form-legal">Al enviar aceptas la <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>.</p>
@@ -378,7 +325,6 @@
   </dialog>
 
   <!-- Escritorio: WhatsApp flotante (en móvil va dentro del panel inferior) -->
-  <a class="wa-float wa-float--desk" href="https://wa.me/51939730707?text=%28AS1%29%20Hola%2C%20quiero%20portarme%20a%20Bitel%20con%20mi%20mismo%20n%C3%BAmero." data-wa data-ubicacion="flotante" aria-label="Escríbenos por WhatsApp"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-whatsapp-logo-fill"></use></svg><span>Escríbenos</span></a>
 
   <div class="cookie-banner" data-cookie-banner role="region" aria-label="Aviso de cookies" hidden>
     <p>Usamos cookies propias y de Google para medir el rendimiento de nuestros anuncios. <a href="cookies.html" target="_blank" rel="noopener">Ver política de cookies</a>.</p>

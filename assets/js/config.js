@@ -48,12 +48,15 @@ window.LANDING_CONFIG = {
     whatsappTexto: '939 730 707',         // WHATSAPP: texto visible
     whatsappMensaje: 'Hola, quiero portarme a Bitel con mi mismo número.',
     whatsappPrefijo: '(AS1) ', // va delante de todo mensaje de WhatsApp para identificar que viene de esta web
-    horarioAtencion: 'De 9 a.m. a 6 p.m.',  // texto informativo del horario de atención
+    horarioAtencion: 'Lunes a sábado de 9 a.m. a 6 p.m.',  // texto informativo del horario de atención
+    // Días de atención de Veltaris (0 = domingo). El domingo no se atiende.
+    diasAtencion: [1, 2, 3, 4, 5, 6],
     // El número del header solo se muestra en este horario (hora de Lima, 24 h).
     horarioLlamadas: { desde: 9, hasta: 18 },
     // Página de gracias, dentro del horario de llamadas: "Te llamamos en menos de N minutos".
     minutosLlamada: 5,
-    // Los botones y enlaces de WhatsApp solo se muestran en este horario (hora de Lima, 24 h).
+    // Horario en que un asesor responde el WhatsApp. Fuera de él los botones siguen visibles
+    // y se muestra "te respondemos hoy/mañana/el lunes desde las 9 a. m.".
     horarioWhatsApp: { desde: 9, hasta: 18 }
   },
 

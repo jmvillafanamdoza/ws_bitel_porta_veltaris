@@ -168,14 +168,41 @@
   pintarLlamada();
   setInterval(pintarLlamada, 60000);
 
-  /* WhatsApp: fuera de su horario (hora de Lima) no hay asesor que responda el chat,
-     así que se ocultan todos los botones y enlaces de WhatsApp (clase en <body>, ver bitel.css). */
-  function waAbierto() {
-    var H = K.horarioWhatsApp || { desde: 8, hasta: 20 };
-    var hora = horaLima();
-    return hora >= H.desde && hora < H.hasta;
+  /* Día de la semana en Lima (0 = domingo). */
+  function diaLima() {
+    try {
+      var d = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Lima', weekday: 'short' }).format(new Date());
+      return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(d);
+    } catch (e) { var x = new Date(Date.now() - 5 * 3600000); return x.getUTCDay(); }
   }
-  function pintarWhatsApp() { body.classList.toggle('wa-cerrado', !waAbierto()); }
+  var DIAS = K.diasAtencion || [1, 2, 3, 4, 5, 6];
+  function horaTexto(h) { return h < 12 ? h + ' a. m.' : (h === 12 ? '12 m.' : (h - 12) + ' p. m.'); }
+  function enHorario(H) {
+    var hora = horaLima();
+    return DIAS.indexOf(diaLima()) !== -1 && hora >= H.desde && hora < H.hasta;
+  }
+  // Fuera de horario: "hoy", "mañana" o "el lunes" desde la hora de inicio.
+  function proximaAtencion(H) {
+    var dia = diaLima(), hora = horaLima();
+    var hoyAtiende = DIAS.indexOf(dia) !== -1;
+    var cuando;
+    if (hoyAtiende && hora < H.desde) cuando = 'hoy';
+    else {
+      var n = 1;
+      while (n < 7 && DIAS.indexOf((dia + n) % 7) === -1) n++;
+      cuando = n === 1 ? 'mañana' : 'el ' + ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'][(dia + n) % 7];
+    }
+    return cuando + ' desde las ' + horaTexto(H.desde);
+  }
+
+  /* WhatsApp: siempre visible (es la vía principal). Fuera del horario de atención
+     se avisa que un asesor responde al abrir (no hay bot todavía). */
+  function waAbierto() { return enHorario(K.horarioWhatsApp || { desde: 9, hasta: 18 }); }
+  function pintarWhatsApp() {
+    var abierto = waAbierto();
+    var txt = abierto ? '' : 'Fuera de horario: te respondemos ' + proximaAtencion(K.horarioWhatsApp || { desde: 9, hasta: 18 }) + '.';
+    $$('[data-wa-nota]').forEach(function (el) { el.textContent = txt; el.hidden = abierto; });
+  }
   pintarWhatsApp();
   setInterval(pintarWhatsApp, 60000);
 
@@ -183,17 +210,16 @@
      fuera de él, cuándo lo llamamos (hoy o mañana desde la hora de inicio). */
   function pintarAtencion() {
     var H = K.horarioLlamadas || { desde: 9, hasta: 18 };
-    var hora = horaLima();
-    var desde = H.desde < 12 ? H.desde + ' a. m.' : (H.desde === 12 ? '12 m.' : (H.desde - 12) + ' p. m.');
-    var txt = hora >= H.desde && hora < H.hasta
-      ? 'Como te sea más cómodo. Un asesor te atiende al momento.'
-      : 'Déjanos tu número y te llamamos ' + (hora < H.desde ? 'hoy' : 'mañana') + ' desde las ' + desde;
+    var abierto = enHorario(H);
+    var txt = abierto
+      ? 'Un asesor te responde al momento y te ayuda con todo el trámite.'
+      : 'Escríbenos cuando quieras: te respondemos ' + proximaAtencion(H) + '.';
     $$('[data-atencion]').forEach(function (el) { el.textContent = txt; });
-    // Página de gracias: en horario, "en menos de N minutos"; fuera, hoy o mañana desde la hora de inicio.
+    // Página de gracias: en horario, "en menos de N minutos"; fuera, hoy, mañana o el lunes desde la hora de inicio.
     var min = K.minutosLlamada || 5;
-    var titulo = hora >= H.desde && hora < H.hasta
+    var titulo = abierto
       ? '¡Listo! Te llamamos en menos de ' + min + ' minutos'
-      : '¡Listo! Te llamamos ' + (hora < H.desde ? 'hoy' : 'mañana') + ' desde las ' + desde;
+      : '¡Listo! Te llamamos ' + proximaAtencion(H);
     $$('[data-gracias-titulo]').forEach(function (el) { el.textContent = titulo; });
   }
   pintarAtencion();
@@ -358,8 +384,7 @@
         '<p class="pc-speed">' + esc(p.gbDetalle || 'en alta velocidad') + '</p>' +
         '<p class="pc-extra">' + (p.datosExtra ? esc(p.datosExtra) : '&nbsp;') + '</p>' +
         '<div class="pc-pricebox">' + precio + '</div>' +
-        '<a class="btn btn--primary pc-cta" href="#formulario" data-elegir-plan="' + esc(p.clave) + '">Lo quiero</a>' +
-        '<a class="btn btn--wa pc-wa" href="https://wa.me/" data-wa data-plan="' + esc(p.clave) + '" data-ubicacion="card" data-wa-msg="' + esc(msg) + '">' + icon('whatsapp-logo-fill') + 'Pedir por WhatsApp</a>' +
+        '<a class="btn btn--wa pc-cta" href="https://wa.me/" data-wa data-plan="' + esc(p.clave) + '" data-ubicacion="card" data-wa-msg="' + esc(msg) + '">' + icon('whatsapp-logo-fill') + 'Lo quiero por WhatsApp</a>' +
         '<ul class="pc-feats">' + feats.join('') + '</ul>' +
       '</div>' +
     '</article>';
@@ -569,6 +594,13 @@
     });
   }
   if (planURL) marcarPlan(planURL);
+  if (planPorClave[planURL]) {
+    $$('[data-wa-generico]').forEach(function (a) {
+      a.setAttribute('data-wa-msg', mensajeWA(planPorClave[planURL]));
+      a.setAttribute('data-plan', planURL);
+      prepararWA(a);
+    });
+  }
 
   // Banner del hero: plan de ?plan= (concordancia con el anuncio) o config.destacado.
   var pOferta = planPorClave[planURL] || planPorClave[C.destacado];
@@ -652,7 +684,7 @@
         }
         if (sp.firstChild) (cel && cel.parentNode ? cel : planEl).insertAdjacentElement('afterend', sp);
       }
-      $$('[data-offer-cta]', box).forEach(function (b) { b.textContent = SORTEO.cta || 'Quiero participar'; });
+      $$('[data-offer-cta] [data-cta-text]', box).forEach(function (s) { s.textContent = SORTEO.cta || 'Quiero participar'; });
       var vig = $('.offer-vig', box);
       var bases = doc.createElement('p');
       bases.className = 'offer-bases';
@@ -663,10 +695,9 @@
       }
       if (vig) vig.parentNode.insertBefore(bases, vig); else box.appendChild(bases);
     }
-    $$('[data-offer-cta]', box).forEach(function (b) { b.setAttribute('data-elegir-plan', p.clave); });
+    // El WhatsApp del banner lleva el plan solo si el anuncio trae ?plan=; si no, el mensaje general.
     $$('[data-offer-wa]', box).forEach(function (a) {
-      a.setAttribute('data-plan', p.clave);
-      a.setAttribute('data-wa-msg', mensajeWA(p));
+      if (planPorClave[planURL]) { a.setAttribute('data-plan', p.clave); a.setAttribute('data-wa-msg', mensajeWA(p)); }
       prepararWA(a);
     });
   });

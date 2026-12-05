@@ -718,3 +718,36 @@ a.call-head:not(.is-static):active { transform: scale(0.98); }
 .perks-elig + ul { padding-top: var(--sp-3); }
 /* WhatsApp flotante encima del panel, sin montarse sobre su título */
 .wa-float--sheet { top: -70px; border-width: 0; }
+
+/* ---------- Web solo por WhatsApp (05/12/2026) ----------
+   Todos los botones abren WhatsApp; la llamada queda como opción secundaria ("Prefiero que me llamen"). */
+a.head-cta { text-decoration: none; }
+.head-cta--wa { background: var(--c-whatsapp); color: var(--c-bg); }
+.head-cta--wa .icon { color: var(--c-bg); }
+.head-cta--wa:hover { background: var(--c-whatsapp-hover); }
+.btn--wa .icon { flex-shrink: 0; }
+.offer-ctas .btn--wa { gap: 8px; }
+.wa-nota { margin-top: 8px; font-size: var(--fs-xs); font-weight: 600; line-height: 1.35; color: var(--c-ink-2); text-align: center; }
+.wa-nota[hidden] { display: none; }
+/* Caja del hero (escritorio) */
+.hero-form .hf-ic { background: var(--c-whatsapp); color: var(--c-bg); }
+.hf-sub { margin-top: var(--sp-3); font-size: var(--fs-sm); color: var(--c-ink-2); }
+.hf-wa { margin-top: var(--sp-4); }
+.hf-llamar { display: block; margin: 10px auto 0; font-size: var(--fs-sm); }
+/* Panel móvil: un botón grande y la opción de llamada debajo */
+.m-sheet-panel--wa { display: grid; gap: 4px; padding-top: 12px; }
+.m-sheet-panel--wa .btn { min-height: 52px; font-size: var(--fs-md); }
+.m-sheet-panel--wa .wa-nota { margin-top: 2px; }
+.ms-llamar { justify-self: center; padding: 4px 8px; font-size: var(--fs-sm); }
+.has-sheet .site-footer { padding-bottom: 150px; }
+/* Barra de escritorio */
+@media (min-width: 900px) {
+  .d-sticky-inner { justify-content: space-between; }
+  .d-sticky-text { display: block; }
+  .d-sticky-text b { display: block; }
+  .d-sticky-acc { display: flex; align-items: center; gap: var(--sp-4); }
+  .d-sticky-acc .wa-nota { margin: 0; max-width: 260px; text-align: right; }
+  .d-sticky-acc .btn { min-height: 48px; padding-inline: 24px; }
+}
+/* Tarjetas: un solo botón (WhatsApp) */
+.pc-cta.btn--wa { gap: 8px; }
