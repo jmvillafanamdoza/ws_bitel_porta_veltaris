@@ -213,7 +213,7 @@
     var abierto = enHorario(H);
     var txt = abierto
       ? 'Un asesor te responde al momento y te ayuda con todo el trámite.'
-      : 'Escríbenos cuando quieras: te respondemos ' + proximaAtencion(H) + '.';
+      : 'Escríbenos cuando quieras: te respondemos ' + proximaAtencion(H).replace(/\.$/, '') + '.';
     $$('[data-atencion]').forEach(function (el) { el.textContent = txt; });
     // Página de gracias: en horario, "en menos de N minutos"; fuera, hoy, mañana o el lunes desde la hora de inicio.
     var min = K.minutosLlamada || 5;
@@ -384,7 +384,7 @@
         '<p class="pc-speed">' + esc(p.gbDetalle || 'en alta velocidad') + '</p>' +
         '<p class="pc-extra">' + (p.datosExtra ? esc(p.datosExtra) : '&nbsp;') + '</p>' +
         '<div class="pc-pricebox">' + precio + '</div>' +
-        '<a class="btn btn--wa pc-cta" href="https://wa.me/" data-wa data-plan="' + esc(p.clave) + '" data-ubicacion="card" data-wa-msg="' + esc(msg) + '">' + icon('whatsapp-logo-fill') + 'Lo quiero por WhatsApp</a>' +
+        '<a class="btn btn--primary pc-cta" href="https://wa.me/" data-wa data-plan="' + esc(p.clave) + '" data-ubicacion="card" data-wa-msg="' + esc(msg) + '">' + icon('whatsapp-logo-fill') + 'Lo quiero por WhatsApp</a>' +
         '<ul class="pc-feats">' + feats.join('') + '</ul>' +
       '</div>' +
     '</article>';

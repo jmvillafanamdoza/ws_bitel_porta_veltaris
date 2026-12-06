@@ -722,15 +722,11 @@ a.call-head:not(.is-static):active { transform: scale(0.98); }
 /* ---------- Web solo por WhatsApp (05/12/2026) ----------
    Todos los botones abren WhatsApp; la llamada queda como opción secundaria ("Prefiero que me llamen"). */
 a.head-cta { text-decoration: none; }
-.head-cta--wa { background: var(--c-whatsapp); color: var(--c-bg); }
-.head-cta--wa .icon { color: var(--c-bg); }
-.head-cta--wa:hover { background: var(--c-whatsapp-hover); }
 .btn--wa .icon { flex-shrink: 0; }
-.offer-ctas .btn--wa { gap: 8px; }
+.offer-ctas .btn { gap: 8px; }
 .wa-nota { margin-top: 8px; font-size: var(--fs-xs); font-weight: 600; line-height: 1.35; color: var(--c-ink-2); text-align: center; }
 .wa-nota[hidden] { display: none; }
 /* Caja del hero (escritorio) */
-.hero-form .hf-ic { background: var(--c-whatsapp); color: var(--c-bg); }
 .hf-sub { margin-top: var(--sp-3); font-size: var(--fs-sm); color: var(--c-ink-2); }
 .hf-wa { margin-top: var(--sp-4); }
 .hf-llamar { display: block; margin: 10px auto 0; font-size: var(--fs-sm); }
@@ -750,4 +746,9 @@ a.head-cta { text-decoration: none; }
   .d-sticky-acc .btn { min-height: 48px; padding-inline: 24px; }
 }
 /* Tarjetas: un solo botón (WhatsApp) */
-.pc-cta.btn--wa { gap: 8px; }
+.pc-cta { gap: 8px; }
+
+/* ---------- Menos verde (06/12/2026) ----------
+   Los botones van en los colores de Bitel (azul / amarillo) con el ícono de WhatsApp:
+   el clic igual abre el chat. Sin aviso de horario en las barras fijas. */
+.btn .icon { flex-shrink: 0; }
